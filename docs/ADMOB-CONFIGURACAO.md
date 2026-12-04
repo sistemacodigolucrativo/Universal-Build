@@ -73,3 +73,7 @@ A branch `implementation/admob-native` adiciona `units.native` e `enabled.native
 ## Intersticial premiado (Beta) — 04/12/2026
 
 Extensão opcional v1 `units.rewardedInterstitial` e `enabled.rewardedInterstitial`, sem alterar projetos que não a declaram. ID de teste 5354046379. Em live exige unidade comercial válida, distinta de IDs demonstrativos. O módulo Android apresenta introdução com recusa e recompensa, alterna com o intersticial comum e usa a mesma carteira de Coins. O console não concede moedas nem altera automaticamente APK instalado. CI/homologação pendentes, sem merge/deploy. Referências: https://developers.google.com/admob/android/next-gen/rewarded-interstitial/single-load e https://support.google.com/admob/answer/7313578 .
+
+### Recompensas diferenciadas — 04/12/2026
+
+Rewarded comum: 1 Coin; Intersticial Premiado: 5 Coins. A quantidade é regra do código Android; o console não concede moedas nem modifica o prêmio remoto no AdMob. Configurar quantidade 5 / item Coin no bloco Intersticial Premiado e 1 / Coin no Rewarded comum. Divergências do SDK no premiado intersticial são registradas, com crédito do valor prometido após evento de recompensa. A carteira é compartilhada. Ver PROGRESSO-IMPLEMENTACOES.md.
