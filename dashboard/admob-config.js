@@ -11,18 +11,20 @@
     banner: "ca-app-pub-3940256099942544/9214589741",
     interstitial: "ca-app-pub-3940256099942544/1033173712",
     rewarded: "ca-app-pub-3940256099942544/5224354917",
-    appOpen: "ca-app-pub-3940256099942544/9257395921"
+    appOpen: "ca-app-pub-3940256099942544/9257395921",
+    native: "ca-app-pub-3940256099942544/2247696110"
   });
   const APP_ID = /^ca-app-pub-\d{16}~\d{10}$/;
   const AD_UNIT = /^ca-app-pub-\d{16}\/\d{10}$/;
-  const formats = ["banner", "interstitial", "rewarded", "appOpen"];
-  function defaults(includeAppOpen = false) {
+  const formats = ["banner", "interstitial", "rewarded", "appOpen", "native"];
+  const optionalFormats = ["appOpen", "native"];
+  function defaults(includeAppOpen = false, includeNative = false) {
     return {
       version: 1,
       mode: "off",
       appId: "",
-      units: { banner: "", interstitial: "", rewarded: "", ...(includeAppOpen ? { appOpen: "" } : {}) },
-      enabled: { banner: false, interstitial: false, rewarded: false, ...(includeAppOpen ? { appOpen: false } : {}) },
+      units: { banner: "", interstitial: "", rewarded: "", ...(includeAppOpen ? { appOpen: "" } : {}), ...(includeNative ? { native: "" } : {}) },
+      enabled: { banner: false, interstitial: false, rewarded: false, ...(includeAppOpen ? { appOpen: false } : {}), ...(includeNative ? { native: false } : {}) },
       interstitialCooldownSeconds: 120
     };
   }
@@ -37,7 +39,8 @@
       throw new Error("Unidades AdMob ou formatos inválidos.");
     }
     const includeAppOpen = Object.hasOwn(input.units, "appOpen") || Object.hasOwn(input.enabled, "appOpen");
-    const result = defaults(includeAppOpen);
+    const includeNative = Object.hasOwn(input.units, "native") || Object.hasOwn(input.enabled, "native");
+    const result = defaults(includeAppOpen, includeNative);
     result.mode = input.mode;
     result.appId = input.appId;
     result.interstitialCooldownSeconds = input.interstitialCooldownSeconds;
@@ -60,7 +63,7 @@
         config.interstitialCooldownSeconds > 3600) {
       throw new Error("Intervalo de intersticial deve ficar entre 30 e 3600 segundos.");
     }
-    const configuredFormats = formats.filter(format => format !== "appOpen" ||
+    const configuredFormats = formats.filter(format => !optionalFormats.includes(format) ||
       Object.hasOwn(config.units, format) || Object.hasOwn(config.enabled, format));
     for (const format of configuredFormats) {
       if (typeof config.enabled[format] !== "boolean") {

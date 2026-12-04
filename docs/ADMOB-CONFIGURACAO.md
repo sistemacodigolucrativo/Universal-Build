@@ -65,3 +65,7 @@ As branches que implementam App Open declaram `units.appOpen` (string) e `enable
 ## Verificação operacional atual
 
 Universal Build CI [47302318142](https://github.com/sistemacodigolucrativo/Universal-Build/actions/runs/47302318142) e [47302488184](https://github.com/sistemacodigolucrativo/Universal-Build/actions/runs/47302488184) aprovados na fonte App Open `bc223414ec28a2c9c8da7f7c1f18412edd688e63`. Cobertura adicional: ausência de chaves App Open preserva schema legado; extensão valida IDs e flags; modo test usa demo; modo live rejeita demo. Não equivale a teste autenticado do painel hospedado. Homologação física usa `release-apk`/`prod` assinado com dispositivo de teste; nenhum formato é ativado em APK existente por editar apenas o JSON.
+
+## Native avançado — extensão opcional v1 (04/12/2026)
+
+A branch `implementation/admob-native` adiciona `units.native` e `enabled.native` independentemente de App Open. Sem as duas chaves declaradas, o controle não fica ativo; projetos anteriores preservam o schema. O modo test usa a unidade oficial `ca-app-pub-3940256099942544/2247696110`; live exige unidade real. A renderização de NativeAdView/MediaView, atribuição, AdChoices, consentimento, disposição de recursos e pontos de exibição pertencem ao app. Não concede Coins. CI e homologação pendentes; sem merge/deploy. Referência: https://developers.google.com/admob/android/next-gen/native/advanced .

@@ -58,7 +58,7 @@ test("dashboard wires controls, GitHub persistence and safe default", () => {
   assert.match(html, /id="admob-settings"/);
   assert.match(html, /src="\.\/admob-config\.js"/);
   for (const id of ["admob-form", "admob-mode", "admob-app-id", "admob-banner-id",
-      "admob-interstitial-id", "admob-rewarded-id", "admob-appOpen-id", "admob-appOpen-enabled", "admob-cooldown", "admob-save"]) {
+      "admob-interstitial-id", "admob-rewarded-id", "admob-appOpen-id", "admob-appOpen-enabled", "admob-native-id", "admob-native-enabled", "admob-cooldown", "admob-save"]) {
     assert.ok(html.includes('id="' + id + '"'));
   }
   assert.match(js, /UniversalAdMobConfig\.PATH/);
@@ -90,4 +90,28 @@ test("App Open is optional and real unit required only in live", () => {
   assert.equal(config.units.appOpen, unitId);
   delete config.enabled.appOpen;
   assert.throws(() => ads.normalize(config), /Ativação/);
+});
+
+test("Native is independent of App Open and preserves older configs", () => {
+  for (const includeAppOpen of [false, true]) {
+    const legacy = ads.normalize(ads.defaults(includeAppOpen));
+    assert.equal(Object.hasOwn(legacy.enabled, "native"), false);
+    assert.equal(Object.hasOwn(legacy.units, "native"), false);
+    const config = ads.defaults(includeAppOpen, true);
+    config.mode = "live";
+    config.appId = appId;
+    config.enabled.native = true;
+    assert.throws(() => ads.normalize(config), /unidade AdMob real/);
+    config.units.native = unitId;
+    assert.equal(ads.normalize(config).units.native, unitId);
+    assert.equal(Object.hasOwn(ads.normalize(config).units, "appOpen"), includeAppOpen);
+    config.units.native = ads.DEMO.native;
+    assert.throws(() => ads.normalize(config), /unidade AdMob real/);
+    config.mode = "test";
+    config.units.native = unitId;
+    assert.equal(ads.effective(config).units.native, ads.DEMO.native);
+    assert.equal(config.units.native, unitId);
+    delete config.units.native;
+    assert.throws(() => ads.normalize(config), /ID da unidade/);
+  }
 });

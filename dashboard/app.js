@@ -407,7 +407,8 @@
     }
   }
   function readAdmobForm() {
-    const config = window.UniversalAdMobConfig.defaults(!$("admob-appOpen-enabled").disabled);
+    const config = window.UniversalAdMobConfig.defaults(
+      !$("admob-appOpen-enabled").disabled, !$("admob-native-enabled").disabled);
     config.mode = $("admob-mode").value;
     config.appId = $("admob-app-id").value.trim();
     config.interstitialCooldownSeconds = Number($("admob-cooldown").value);
