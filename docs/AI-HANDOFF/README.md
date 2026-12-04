@@ -1,5 +1,7 @@
 # Universal Build — Manual de continuidade para IAs e desenvolvedores
 
+**Último handoff atualizado: 04/12/2026.** Antes de retomar, leia [Progresso e últimas implementações](../PROGRESSO-IMPLEMENTACOES.md); fonte funcional App Open, 8/8 CI, 36/36 core idênticos, cinco APKs PROD, carteira, quatro formatos demonstrados e dois planejados. Nenhum merge adicional ou publicação foi realizado. O padrão físico é APK prodRelease assinado, dispositivo de teste AdMob.
+
 **Auditoria inicial: 21/11/2026.** Esta é a porta de entrada permanente do ecossistema Universal Build + Kotlin Master. Seu objetivo é permitir que uma nova IA identifique corretamente os repositórios, compile e teste projetos Android e opere releases sem depender do histórico de uma conversa.
 
 **Importante:** este conjunto é versionado, mas não é atualizado automaticamente quando alguém faz commits em outros repositórios. Toda retomada deve verificar HEAD, PRs e runs atuais. Nenhuma documentação garante, por si só, a completude do histórico do projeto.
@@ -9,6 +11,7 @@
 | Arquivo | O que responde |
 |---|---|
 | [AGENTS.md na raiz](../../AGENTS.md) | Normas de segurança e checklist obrigatório para agentes |
+| [Progresso e últimas implementações](../PROGRESSO-IMPLEMENTACOES.md) | Snapshot atual de três repos, 4/6 formatos, Coins, PRs, CI, artifacts, pendências e retomada |
 | [01 — Ecossistema](01-ECOSSISTEMA.md) | Responsabilidades, relações, diretórios e fonte da verdade |
 | [02 — Kotlin Template](02-KOTLIN-TEMPLATE.md) | Derivar app com `Use this template`, adaptar arquitetura e integrar features |
 | [03 — Desenvolvimento e builds](03-DESENVOLVIMENTO-E-BUILDS.md) | Console, parâmetros, CI, Android Gradle, troubleshooting inicial |

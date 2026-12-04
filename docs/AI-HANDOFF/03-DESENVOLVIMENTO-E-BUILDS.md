@@ -1,5 +1,7 @@
 # 03 — Fluxo de desenvolvimento, operação do console e builds
 
+**Padrão de 04/12/2026:** homologação física sempre APK prodRelease assinado; `build_target=release-apk`, `android_flavor=prod`, `project_dir=.`, `android_module=app`, `java_version=17`. Debug apenas CI/diagnóstico. Ver [Progresso e últimas implementações](../PROGRESSO-IMPLEMENTACOES.md).
+
 ## 1. Pré-condições
 
 - Repositório **Android compilável**, com acesso GitHub e `.github/workflows/universal-build.yml`.
@@ -19,7 +21,7 @@
    - O card de progresso e os botões de download referem-se à **mesma execução selecionada**. Os cards antigos continuam no histórico, mas seus artefatos não são listados como downloads da compilação atual.
    - Enquanto o GitHub ainda não retornar a nova execução, não reutilizar downloads de builds anteriores. Se já houver execução em andamento, exibir suas etapas em vez de declarar que todas estão indisponíveis.
    - Para consultar artefatos históricos, abrir os logs no GitHub da execução correspondente.
-7. Extrair o ZIP no Android, instalar **APK debug**, testar e documentar resultados. Build aprovado não prova exibição correta, sensores, navegação nem políticas da loja.
+7. Extrair o ZIP no Android, instalar **APK prodRelease assinado** na homologação física, testar com aparelho AdMob cadastrado como teste e documentar resultados. Para diagnóstico interno, APK debug é separado. Build aprovado não prova exibição correta, sensores, navegação nem políticas da loja.
 
 **Histórico AdMob:** a [PR 5](https://github.com/sistemacodigolucrativo/Universal-Build/pull/5) foi incorporada à `main` em 21/11/2026. O código atual do painel contém a seção AdMob. A publicação e os testes manuais devem ser verificados separadamente.
 
@@ -80,3 +82,7 @@ No **Kotlin Master**: `python3 -m unittest discover -s tests -p 'test_*.py' -v`,
 | Mudança em outra branch não aparece no painel | O painel/Pages normalmente serve `main` — PR ainda não mesclada não é produção |
 
 **Nunca apresentar a última execução ou um artefato anterior como evidência do HEAD atual.** Vincule o SHA da execução a seus resultados.
+
+### Gates atuais e erros conhecidos
+
+A CI Android executa assembleDevDebug, assembleProdRelease, bundleProdRelease, unit tests de feature e core:ads, assembleDebugAndroidTest, lint e ktlint/detekt; compilar AndroidTest não significa rodá-lo. Gate gera artifact debug e AAB unsigned. Corrigidos erros ktlint em HomeRoute (Interstitial) e CoinLedgerTest (Rewarded); se falhar, consultar logs e corrigir causa comum nas duas bases, verificar SHA core e reexecutar gate. Não entregar artifact de execução antiga como atual. Fluxo App Open aguarda 60s em segundo plano; abertura a frio sem anúncio é esperada. Workflow PROD temporário restrito à branch de homologação quando a integração não oferece dispatch, sem merge do YAML temporário.

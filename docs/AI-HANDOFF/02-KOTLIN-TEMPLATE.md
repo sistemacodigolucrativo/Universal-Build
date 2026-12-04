@@ -1,5 +1,7 @@
 # 02 — Playbook: criar aplicativos nativos usando Kotlin-Master-Boilerplate
 
+**Snapshot vigente em 04/12/2026:** [Progresso e últimas implementações](../PROGRESSO-IMPLEMENTACOES.md). Banner consolidado; Interstitial, Rewarded + Coins e App Open demonstrados no QR Studio, ainda em PRs empilhadas. Base Kotlin off e 36/36 arquivos core sincronizados com QR Studio. A extensão App Open do painel está na PR Universal Build #15, CI aprovado, sem merge/deploy. Os registros de novembro abaixo são históricos; não substituir o estado atual por um retrato anterior.
+
 **Objetivo:** outra IA deve partir do template existente e implementar um **novo produto** sem alterar o projeto mestre involuntariamente.
 
 ## 1. Escolha correta de base
@@ -68,6 +70,10 @@ Crie branch `feat/<recurso>` ou `implementation/<fase>` a partir da fonte corret
 
 ## 7. Exemplo real e alerta
 
-O [QR-Studio](https://github.com/sistemacodigolucrativo/QR-Studio) deriva desse template. Em 21/11/2026, seu produto funcional estava na [PR 6](https://github.com/sistemacodigolucrativo/QR-Studio/pull/6), a infraestrutura AdMob na [PR 7](https://github.com/sistemacodigolucrativo/QR-Studio/pull/7), e um experimento de banner na [PR 8](https://github.com/sistemacodigolucrativo/QR-Studio/pull/8). **A `main` ainda continha o template**, não a versão de QR com as alterações. A próxima IA deve verificar o estado atualizado, nunca presumir que a instalação no celular corresponde à `main`.
+O [QR-Studio](https://github.com/sistemacodigolucrativo/QR-Studio) deriva desse template. Em 21/11/2026, seu produto funcional estava na [PR 6](https://github.com/sistemacodigolucrativo/QR-Studio/pull/6), a infraestrutura AdMob na [PR 7](https://github.com/sistemacodigolucrativo/QR-Studio/pull/7), e um experimento de banner na [PR 8](https://github.com/sistemacodigolucrativo/QR-Studio/pull/8). Esse trecho registra a etapa pré-merge histórica. Em 04/12/2026, a main do QR contém MVP e banner consolidado, enquanto a branch `implementation/admob-app-open` contém quatro formatos demonstrados. A próxima IA deve verificar o estado atualizado, nunca presumir que a instalação no celular corresponde à `main`.
 
 Referência de estrutura: [README Kotlin Master](https://github.com/sistemacodigolucrativo/Kotlin-Master-Boilerplate/blob/main/README.md).
+
+## Monetização ao derivar um novo app
+
+Copiar somente a base genérica consolidada/autorizada; não herdar IDs do QR Studio. Configuração off por padrão, declarar apenas formatos realmente suportados, criar unidade por app e definir UX própria. A carteira local é reutilizável mas não impor limites/resgates sem requisitos. App Open não habilitar em apps Families. Homologação física `prodRelease` assinada, com aparelho registrado como teste. Revalidar estado das PRs antes de escolher a fonte do template.

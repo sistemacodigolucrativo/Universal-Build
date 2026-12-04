@@ -1,5 +1,14 @@
 # 06 — Estado rastreável, decisões, pendências e último handoff
 
+## Última atualização rastreável — 04/12/2026
+
+**Snapshot vigente em 04/12/2026:** [Progresso e últimas implementações](../PROGRESSO-IMPLEMENTACOES.md). Banner consolidado; Interstitial, Rewarded + Coins e App Open demonstrados no QR Studio, ainda em PRs empilhadas. Base Kotlin off e 36/36 arquivos core sincronizados com QR Studio. A extensão App Open do painel está na PR Universal Build #15, CI aprovado, sem merge/deploy. Os registros de novembro abaixo são históricos; não substituir o estado atual por um retrato anterior.
+
+- Fonte funcional auditada: Kotlin 1e696b06c46ccf63282afce4539d6b2a86662ab7, QR 6db6ccb81c627285f5db59ea35eacd01a2e70b67, Universal bc223414ec28a2c9c8da7f7c1f18412edd688e63.
+- Banner: merges Kotlin #13 e QR #14. Interstitial/Rewarded/App Open: Kotlin #14/#15/#16 e QR #15/#16/#17 abertas e empilhadas; Universal #15 independente. Não mesclar sem autorização.
+- CI 8/8 aprovado; 5/5 builds APK PROD aprovados; [último build](https://github.com/sistemacodigolucrativo/QR-Studio/actions/runs/47304499101). Evidência de uso: banner, interstitial, Coins (saldo 3), App Open aprovado pelo responsável. Testes complementares e compliance pendentes.
+- Próxima frente: Native avançado e depois Rewarded Interstitial; padrão APK prodRelease assinado. O handoff acompanha o mapa atual e não garante publicação. Todos os snapshots de novembro abaixo são preservados como histórico.
+
 **Snapshot inicial:** 21/11/2026, baseado no GitHub, em `main` e nos metadados das PRs acessíveis nessa data. **Atenção:** esta página não consulta automaticamente o GitHub nem indica que um trabalho foi mesclado depois da data. Abra os links para verificar o estado atual.
 
 ## Inventário de frentes

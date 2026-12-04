@@ -1,5 +1,7 @@
 # Universal Build 🚀
 
+**Estado em 04/12/2026:** [mapeamento dos três repositórios, progresso, últimas implementações, PRs e evidências](docs/PROGRESSO-IMPLEMENTACOES.md). Quatro formatos demonstrados no QR Studio. App Open no console está em PR; a main publicada não recebeu esta extensão. Homologação física: APK prodRelease assinado; debug apenas diagnóstico interno.
+
 > **Para agentes de IA e novos mantenedores:** antes de qualquer implementação, leia [AGENTS.md](AGENTS.md) e o [Manual de Continuidade Universal Build + Kotlin Master](docs/AI-HANDOFF/README.md). O manual descreve arquitetura, uso do template Kotlin, desenvolvimento, builds, assinatura, produção, AdMob, status das PRs e procedimentos de retomada. Seu estado é um retrato datado; verifique GitHub/CI atualizados antes de agir.
 
 
@@ -38,7 +40,7 @@ O arquivo `.github/workflows/deploy-pages.yml` publica o diretório `dashboard/`
 
 O console possui uma seção **Configurações · Monetização AdMob** para salvar, no repositório Android selecionado, os IDs do aplicativo e das unidades de anúncios, formatos habilitados, limites de frequência e modos `off` (padrão), `test` e `live`. Os dados ficam em `config/universal-build-admob.json`, versionados via GitHub; o salvamento exige confirmação do usuário.
 
-**Atenção:** esta primeira etapa é a interface de configuração, não uma integração automática ao APK. É necessário implementar a leitura do arquivo e o SDK/consentimento no Kotlin Master e em cada app derivado. Alterações de App ID exigem nova compilação. Veja [Configurações AdMob](docs/ADMOB-CONFIGURACAO.md).
+**Atenção:** o console configura o JSON, não instala SDK no APK. Kotlin Master e QR Studio já têm integração Android; os formatos adicionais dependem da branch e da implementação nativa do app derivado. Alterações de App ID exigem nova compilação. Veja [Configurações AdMob](docs/ADMOB-CONFIGURACAO.md).
 
 ## Console 2.0 — AdMob, toasts, progresso e downloads
 

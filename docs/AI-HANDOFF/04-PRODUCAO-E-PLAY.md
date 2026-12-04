@@ -1,5 +1,7 @@
 # 04 — Produção, assinatura, distribuição e segurança
 
+**Estado 04/12/2026:** cinco workflows QR Studio release-apk/prod concluídos com sucesso (ver [Progresso e últimas implementações](../PROGRESSO-IMPLEMENTACOES.md)). O responsável homologou quatro formatos; nenhuma publicação Play comprovada. APK assinado é para homologação física, AAB assinado para distribuição. O banner foi consolidado; as etapas seguintes exigem revisão/merge autorizado. A PR do App Open no console não foi implantada.
+
 ## Princípios
 
 **Ciclo de desenvolvimento ≠ ciclo de release.** A etapa de teste cria um APK debug e pode produzir AAB unsigned. O upload ao Google Play Console exige **AAB de release assinado**, identidade correta, controles de segurança e aprovação das políticas Google Play. O Universal Build **não** faz publicação automática.
@@ -74,3 +76,7 @@ Documentação sem alteração em `dashboard/` **não dispara** automaticamente 
 - É responsabilidade de quem publica manter backups da keystore e procedimentos de recuperação no Google Play App Signing.
 
 Referência canônica: [guia existente de assinatura e Play Store](../ASSINATURA-E-PLAY-STORE.md).
+
+### Pendências de lançamento para anúncios e carteira
+
+Concluir backlog Revisar depois (UMP, frequência, tráfego inválido, testes de ciclo de vida, política pública/in-app, Data safety, classificação, público-alvo/Families, app-ads.txt, prontidão da conta/app e LGPD). Não habilitar App Open em apps Families. QR Studio tem política de privacidade atualizada em branch para descrever quatro formatos e saldo local; isso não prova publicação nem revisão jurídica. Antes de vender/desbloquear benefícios sensíveis com Coins, planejar SSV, idempotência de servidor e proteção antifraude. Validar AAB assinado real e Play Console separadamente.

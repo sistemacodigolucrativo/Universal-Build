@@ -27,7 +27,7 @@ O deploy publica **somente** a pasta `dashboard/`. O repositório e seus scripts
 
 ## Configurar AdMob por aplicativo
 
-Selecione o aplicativo Android e abra **3 · Configurações · Monetização AdMob**. Você poderá configurar e versionar o App ID, as unidades de banner, intersticial e vídeo recompensado, o modo de teste/produção e o intervalo entre intersticiais. O console salva `config/universal-build-admob.json` no GitHub do aplicativo após sua confirmação. A configuração **não ativa anúncios no APK** sem integração Android específica e recompilação. Consulte [o contrato completo](../docs/ADMOB-CONFIGURACAO.md).
+Selecione o aplicativo Android e abra **2 · Monetização · Google AdMob**. Você poderá configurar e versionar o App ID, as unidades de banner, intersticial e vídeo recompensado, e App Open nas branches que declaram as chaves opcionais (extensão em PR #15, não implantada em main), o modo de teste/produção e o intervalo entre intersticiais. O console salva `config/universal-build-admob.json` no GitHub do aplicativo após sua confirmação. A configuração **não ativa anúncios no APK** sem integração Android específica e recompilação. Consulte [o contrato completo](../docs/ADMOB-CONFIGURACAO.md).
 
 ## Ordem do console, branches e downloads
 
@@ -106,3 +106,7 @@ Hospedar os arquivos de `dashboard/` em qualquer servidor estático (por exemplo
 7. Se o projeto tiver alterações específicas nos flavors, escolha `dev`, `staging` ou `prod` explicitamente; em aplicativos sem flavors, mantenha `Automático`.
 
 **Limite de evidência:** testes automatizados do script e execução do workflow reutilizável provam o pipeline; um clique autenticado no painel hospedado depende da sessão PAT do proprietário e deve ser validado no navegador Android. Sem assinatura real não é possível afirmar que AAB release assinado foi testado com a chave de upload do proprietário.
+
+## Homologação física — padrão vigente
+
+Para o QR Studio e os derivados Kotlin, use **APK release assinado** (`release-apk`, flavor `prod`, raiz `.`, módulo `app`, Java 17). O gate devDebug/AAB unsigned é para diagnóstico/CI, não para entregar como APK PROD. Use dispositivo de teste AdMob. A branch funcional atual e o histórico de cinco artifacts PROD estão em [progresso e implementações](../docs/PROGRESSO-IMPLEMENTACOES.md).

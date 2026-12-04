@@ -1,8 +1,10 @@
 # Configurações de AdMob por projeto no Universal Build
 
+**Estado 04/12/2026:** [mapa de progresso e homologações](PROGRESSO-IMPLEMENTACOES.md). A extensão opcional App Open da PR #15 ainda não foi mesclada/deployada. Os três formatos anteriores já têm campos no painel; Coins são responsabilidade exclusiva do módulo Android.
+
 ## Onde editar
 
-No console Universal Build, conecte o GitHub, selecione um repositório Android e abra **3 · Configurações · Monetização AdMob**. O formulário lê e grava `config/universal-build-admob.json` **no repositório Android e na branch selecionados**. A gravação cria um commit nessa branch, com confirmação explícita do operador. A instalação dos workflows, diferentemente, atua na branch padrão e requer confirmação.
+No console Universal Build, conecte o GitHub, selecione um repositório Android e abra **2 · Monetização · Google AdMob**. O formulário lê e grava `config/universal-build-admob.json` **no repositório Android e na branch selecionados**. A gravação cria um commit nessa branch, com confirmação explícita do operador. A instalação dos workflows, diferentemente, atua na branch padrão e requer confirmação.
 
 O console é uma aplicação web estática: **não possui backend de monetização, nem instala SDK Android por alterar esse JSON**. O módulo nativo `:core:ads` e a configuração Gradle foram implementados em projetos Android: as PRs 7 do QR Studio e 12 do Kotlin Master foram mescladas à `main` em 21/11/2026, após os respectivos gates de CI. Não se deve presumir que todos os aplicativos derivados receberam essas alterações automaticamente. **Sem integração Android no app/branch compilada, salvar JSON é apenas configuração persistida e versionada.**
 
@@ -41,7 +43,7 @@ Os códigos de aplicação e de unidade de anúncio são identificadores públic
 4. Para vídeos recompensados, conceder moedas somente após o callback de recompensa validado; em sistema com saldo persistente, aplicar controles antifraude, idempotência e ledger no backend. **Este painel não concede recompensas**.
 5. Atualizações das unidades de anúncios num app **já instalado** somente serão possíveis sem nova versão se houver um backend de configuração remota implementado e compatível; este painel salva exclusivamente no GitHub.
 
-O modo `off` deve continuar funcional mesmo sem dependências SDK de anúncios no aplicativo. Para apps com SDK efetivamente habilitado, atualizar consentimento de usuário, política de privacidade, Play Data Safety e políticas de anúncios antes da publicação.
+O modo `off` deve continuar funcional sem solicitar anúncios; o módulo Kotlin atual inclui dependências SDK mesmo desativado. Para apps com SDK efetivamente habilitado, atualizar consentimento de usuário, política de privacidade, Play Data Safety e políticas de anúncios antes da publicação.
 
 ## Verificação
 
@@ -59,3 +61,7 @@ Referências: [GMA Next-Gen](https://developers.google.com/admob/android/next-ge
 ## App Open (extensão opcional do contrato v1)
 
 As branches que implementam App Open declaram `units.appOpen` (string) e `enabled.appOpen` (boolean). O painel habilita os controles apenas quando a branch declara ambas as chaves no JSON; não injeta o formato em projetos legados. A ausência das chaves preserva o contrato antigo. Em modo live é exigido ID real; em test usa-se o ID oficial `ca-app-pub-3940256099942544/9257395921`. O painel não exibe anúncios nem concede Coins. A implementação Android decide os momentos permitidos, o intervalo, consentimento e ausência de conflito com outros formatos. O App Open não é permitido no programa Families. Referências: https://developers.google.com/admob/android/next-gen/app-open/single-load e https://support.google.com/admob/answer/9341964 .
+
+## Verificação operacional atual
+
+Universal Build CI [47302318142](https://github.com/sistemacodigolucrativo/Universal-Build/actions/runs/47302318142) e [47302488184](https://github.com/sistemacodigolucrativo/Universal-Build/actions/runs/47302488184) aprovados na fonte App Open `bc223414ec28a2c9c8da7f7c1f18412edd688e63`. Cobertura adicional: ausência de chaves App Open preserva schema legado; extensão valida IDs e flags; modo test usa demo; modo live rejeita demo. Não equivale a teste autenticado do painel hospedado. Homologação física usa `release-apk`/`prod` assinado com dispositivo de teste; nenhum formato é ativado em APK existente por editar apenas o JSON.

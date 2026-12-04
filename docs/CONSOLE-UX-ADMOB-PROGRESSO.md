@@ -1,5 +1,16 @@
 # Universal Build — console: anúncios, toasts, progresso e downloads
 
+## Atualização de progresso — 04/12/2026
+
+**Estado atual:** [progresso completo dos três projetos](PROGRESSO-IMPLEMENTACOES.md). A versão anterior do console (seleção de branch, formatos iniciais, progresso/downloads) está em main; PR [#15](https://github.com/sistemacodigolucrativo/Universal-Build/pull/15) acrescenta App Open opcional em branch, CI 2/2 aprovado, ainda não publicado no Pages.
+
+- Card 2: mantém banner/interstitial/rewarded e adiciona App Open somente quando a branch do app declara units.appOpen e enabled.appOpen. Não alterar schema legado ao salvar configuração.
+- Card 3: para homologação física, selecionar APK RELEASE assinado (release-apk), flavor prod. DevDebug é interno; AAB unsigned não é APK nem publicável. Os quatro secrets são do aplicativo.
+- Card 4: conferir execução/commit, artifact e tipo release-apk; cinco builds PROD QR aprovados, último [47304499101](https://github.com/sistemacodigolucrativo/QR-Studio/actions/runs/47304499101), artifact 15826355794 (expiração 18/12/2026).
+- Módulo Android: banner consolidado; Interstitial, Rewarded + Coins e App Open em PRs empilhadas, funcionamento observado/aprovado pelo responsável. Native e Rewarded Interstitial pendentes. Não confundir integração Android com deploy do console.
+
+O conteúdo a seguir mantém o histórico das implementações de novembro. Seus fluxos de debug são diagnóstico interno; para homologação física vale o padrão PROD acima.
+
 ## Escopo desta implementação
 
 Esta atualização se apoia na branch `feat/admob-settings-console` (PR 5): os arquivos AdMob já existiam **na PR**, mas não no painel publicado em `main`. Esta etapa reorganiza a interface, conecta o seletor de branch aos dados do AdMob e ao `workflow_dispatch`, adiciona progresso consultado no GitHub Actions, toasts globais e downloads de artefatos no próprio painel.

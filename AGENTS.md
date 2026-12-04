@@ -5,6 +5,7 @@
 
 ## Sequência de leitura obrigatória
 
+0. [Snapshot de progresso, últimas implementações e pendências](docs/PROGRESSO-IMPLEMENTACOES.md).
 1. [Índice de transferência de conhecimento](docs/AI-HANDOFF/README.md).
 2. [Papéis, arquitetura e fronteiras dos repositórios](docs/AI-HANDOFF/01-ECOSSISTEMA.md).
 3. [Como criar um aplicativo usando o Kotlin Master](docs/AI-HANDOFF/02-KOTLIN-TEMPLATE.md).
@@ -30,7 +31,7 @@
 - Nunca modificar `main`, executar merge, implantar, assinar release real, publicar no Play Console ou ativar anúncios reais sem autorização específica. Padrão: branch dedicada + PR + verificações.
 - Não incluir PAT, senha, JKS, Base64 de chave, dados pessoais ou secrets em Git, documentação, issues ou resposta. IDs públicos AdMob não são credenciais, mas não devem ser copiados desnecessariamente.
 - Não substituir recursos nativos por uma WebView sem requisito e decisão explícitos.
-- APK `devDebug` é para teste; AAB unsigned não é publicável; release exige assinatura adequada e verificação no Play Console.
+- Homologação física solicitada pelo proprietário: sempre APK `prodRelease` assinado (`release-apk` + `prod`), com aparelho de teste AdMob; `devDebug` é exclusivo de CI/diagnóstico interno. AAB unsigned não é publicável; distribuição exige AAB assinado e verificação no Play Console.
 - O painel GitHub Pages tem sessão com PAT em `localStorage` até meia-noite: trate isso como risco de segurança conhecido, não como autenticação de padrão corporativo.
 
 ## Saída mínima esperada de uma IA ao assumir
