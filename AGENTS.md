@@ -1,5 +1,7 @@
 # Instruções de entrada para agentes de IA — Universal Build
 
+**Estado vigente (04/12/2026):** `main` dos três repositórios consolidada. Universal Build PR [#18](https://github.com/sistemacodigolucrativo/Universal-Build/pull/18), Base Kotlin #19, QR Studio #20. Seis formatos integrados, 52/52 core idênticos, AUD-001 a AUD-007 incorporados, CI candidato aprovado. A fonte definitiva é `main`, não as branches anteriores. Pages somente manual na main; nenhuma publicação autorizada ou disparada. Regressão física, AAB assinado e conformidade continuam pendentes. Os snapshots anteriores são históricos. Ler primeiro [progresso](docs/PROGRESSO-IMPLEMENTACOES.md); não mesclar branches antigas nem apagar sem autorização.
+
 **Retomada vigente — 04/12/2026:** ler primeiro [PROGRESSO-IMPLEMENTACOES.md](docs/PROGRESSO-IMPLEMENTACOES.md). Seis formatos demonstrados; carteira +1/+5 confirmada. Auditar os testes complementares e 13 PRs empilhadas antes de pedir autorização explícita de merge; não iniciar novo formato ou alterar economia, IDs, produto ou layout sem escopo. Base off, QR live; nunca copiar IDs comerciais para derivados. Padrão físico PROD assinado com dispositivo de teste AdMob, AAB assinado para distribuição. Nenhuma publicação autorizada por este registro.
 
 > **Leia este arquivo antes de planejar ou modificar o repositório.**
