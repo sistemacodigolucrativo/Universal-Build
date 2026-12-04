@@ -12,19 +12,20 @@
     interstitial: "ca-app-pub-3940256099942544/1033173712",
     rewarded: "ca-app-pub-3940256099942544/5224354917",
     appOpen: "ca-app-pub-3940256099942544/9257395921",
-    native: "ca-app-pub-3940256099942544/2247696110"
+    native: "ca-app-pub-3940256099942544/2247696110",
+    rewardedInterstitial: "ca-app-pub-3940256099942544/5354046379"
   });
   const APP_ID = /^ca-app-pub-\d{16}~\d{10}$/;
   const AD_UNIT = /^ca-app-pub-\d{16}\/\d{10}$/;
-  const formats = ["banner", "interstitial", "rewarded", "appOpen", "native"];
-  const optionalFormats = ["appOpen", "native"];
-  function defaults(includeAppOpen = false, includeNative = false) {
+  const formats = ["banner", "interstitial", "rewarded", "appOpen", "native", "rewardedInterstitial"];
+  const optionalFormats = ["appOpen", "native", "rewardedInterstitial"];
+  function defaults(includeAppOpen = false, includeNative = false, includeRewardedInterstitial = false) {
     return {
       version: 1,
       mode: "off",
       appId: "",
-      units: { banner: "", interstitial: "", rewarded: "", ...(includeAppOpen ? { appOpen: "" } : {}), ...(includeNative ? { native: "" } : {}) },
-      enabled: { banner: false, interstitial: false, rewarded: false, ...(includeAppOpen ? { appOpen: false } : {}), ...(includeNative ? { native: false } : {}) },
+      units: { banner: "", interstitial: "", rewarded: "", ...(includeAppOpen ? { appOpen: "" } : {}), ...(includeNative ? { native: "" } : {}), ...(includeRewardedInterstitial ? { rewardedInterstitial: "" } : {}) },
+      enabled: { banner: false, interstitial: false, rewarded: false, ...(includeAppOpen ? { appOpen: false } : {}), ...(includeNative ? { native: false } : {}), ...(includeRewardedInterstitial ? { rewardedInterstitial: false } : {}) },
       interstitialCooldownSeconds: 120
     };
   }
@@ -40,7 +41,8 @@
     }
     const includeAppOpen = Object.hasOwn(input.units, "appOpen") || Object.hasOwn(input.enabled, "appOpen");
     const includeNative = Object.hasOwn(input.units, "native") || Object.hasOwn(input.enabled, "native");
-    const result = defaults(includeAppOpen, includeNative);
+    const includeRewardedInterstitial = Object.hasOwn(input.units, "rewardedInterstitial") || Object.hasOwn(input.enabled, "rewardedInterstitial");
+    const result = defaults(includeAppOpen, includeNative, includeRewardedInterstitial);
     result.mode = input.mode;
     result.appId = input.appId;
     result.interstitialCooldownSeconds = input.interstitialCooldownSeconds;

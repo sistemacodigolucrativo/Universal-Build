@@ -408,7 +408,7 @@
   }
   function readAdmobForm() {
     const config = window.UniversalAdMobConfig.defaults(
-      !$("admob-appOpen-enabled").disabled, !$("admob-native-enabled").disabled);
+      !$("admob-appOpen-enabled").disabled, !$("admob-native-enabled").disabled, !$("admob-rewardedInterstitial-enabled").disabled);
     config.mode = $("admob-mode").value;
     config.appId = $("admob-app-id").value.trim();
     config.interstitialCooldownSeconds = Number($("admob-cooldown").value);

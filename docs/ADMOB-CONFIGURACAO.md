@@ -69,3 +69,7 @@ Universal Build CI [47302318142](https://github.com/sistemacodigolucrativo/Unive
 ## Native avançado — extensão opcional v1 (04/12/2026)
 
 A branch `implementation/admob-native` adiciona `units.native` e `enabled.native` independentemente de App Open. Sem as duas chaves declaradas, o controle não fica ativo; projetos anteriores preservam o schema. O modo test usa a unidade oficial `ca-app-pub-3940256099942544/2247696110`; live exige unidade real. A renderização de NativeAdView/MediaView, atribuição, AdChoices, consentimento, disposição de recursos e pontos de exibição pertencem ao app. Não concede Coins. CI e homologação pendentes; sem merge/deploy. Referência: https://developers.google.com/admob/android/next-gen/native/advanced .
+
+## Intersticial premiado (Beta) — 04/12/2026
+
+Extensão opcional v1 `units.rewardedInterstitial` e `enabled.rewardedInterstitial`, sem alterar projetos que não a declaram. ID de teste 5354046379. Em live exige unidade comercial válida, distinta de IDs demonstrativos. O módulo Android apresenta introdução com recusa e recompensa, alterna com o intersticial comum e usa a mesma carteira de Coins. O console não concede moedas nem altera automaticamente APK instalado. CI/homologação pendentes, sem merge/deploy. Referências: https://developers.google.com/admob/android/next-gen/rewarded-interstitial/single-load e https://support.google.com/admob/answer/7313578 .

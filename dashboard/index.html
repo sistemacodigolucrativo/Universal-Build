@@ -115,6 +115,12 @@
             <input id="admob-native-id" autocomplete="off" spellcheck="false" disabled placeholder="ca-app-pub-0000000000000000/0000000000">
             <p class="small">Disponível em branches com suporte declarado no JSON. O aplicativo deve renderizar os elementos do anúncio e identificar a publicidade. Não concede moedas.</p>
           </div>
+          <div class="admob-format">
+            <label class="admob-check"><input id="admob-rewardedInterstitial-enabled" type="checkbox" disabled> Ativar intersticial premiado (Beta)</label>
+            <label for="admob-rewardedInterstitial-id">ID do intersticial premiado</label>
+            <input id="admob-rewardedInterstitial-id" autocomplete="off" spellcheck="false" disabled placeholder="ca-app-pub-0000000000000000/0000000000">
+            <p class="small">Exige introdução com recompensa e opção de pular. Compartilha o intervalo de intersticiais. O app concede Coins somente após o evento de recompensa.</p>
+          </div>
           <p class="small">A concessão de moedas exige confirmação do evento de recompensa e controles antifraude no aplicativo ou backend. Configurar o ID não libera moedas automaticamente.</p>
           </details>
           <button id="admob-save" type="submit" class="secondary wide" disabled>Salvar configuração AdMob no repositório</button>
