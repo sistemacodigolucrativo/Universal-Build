@@ -103,6 +103,12 @@
             <label for="admob-rewarded-id">ID do vídeo recompensado</label>
             <input id="admob-rewarded-id" autocomplete="off" spellcheck="false" placeholder="ca-app-pub-0000000000000000/0000000000">
           </div>
+          <div class="admob-format">
+            <label class="admob-check"><input id="admob-appOpen-enabled" type="checkbox" disabled> Ativar anúncio de abertura (App Open)</label>
+            <label for="admob-appOpen-id">ID do App Open</label>
+            <input id="admob-appOpen-id" autocomplete="off" spellcheck="false" disabled placeholder="ca-app-pub-0000000000000000/0000000000">
+            <p class="small">Disponível somente em branches com suporte declarado no JSON. Não concede moedas. Não utilizar em aplicativos do programa Families.</p>
+          </div>
           <p class="small">A concessão de moedas exige confirmação do evento de recompensa e controles antifraude no aplicativo ou backend. Configurar o ID não libera moedas automaticamente.</p>
           </details>
           <button id="admob-save" type="submit" class="secondary wide" disabled>Salvar configuração AdMob no repositório</button>

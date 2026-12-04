@@ -58,7 +58,7 @@ test("dashboard wires controls, GitHub persistence and safe default", () => {
   assert.match(html, /id="admob-settings"/);
   assert.match(html, /src="\.\/admob-config\.js"/);
   for (const id of ["admob-form", "admob-mode", "admob-app-id", "admob-banner-id",
-      "admob-interstitial-id", "admob-rewarded-id", "admob-cooldown", "admob-save"]) {
+      "admob-interstitial-id", "admob-rewarded-id", "admob-appOpen-id", "admob-appOpen-enabled", "admob-cooldown", "admob-save"]) {
     assert.ok(html.includes('id="' + id + '"'));
   }
   assert.match(js, /UniversalAdMobConfig\.PATH/);
@@ -66,4 +66,28 @@ test("dashboard wires controls, GitHub persistence and safe default", () => {
   assert.match(js, /function saveAdmobConfig/);
   assert.match(js, /currentAdConfig\.sha/);
   assert.match(js, /branch: repo\.default_branch/);
+});
+
+test("legacy contract remains unchanged when App Open is not declared", () => {
+  const config = ads.normalize(ads.defaults());
+  assert.equal(Object.hasOwn(config.enabled, "appOpen"), false);
+  assert.equal(Object.hasOwn(config.units, "appOpen"), false);
+});
+
+test("App Open is optional and real unit required only in live", () => {
+  const config = ads.defaults(true);
+  config.mode = "live";
+  config.appId = appId;
+  config.enabled.appOpen = true;
+  assert.throws(() => ads.normalize(config), /unidade AdMob real/);
+  config.units.appOpen = unitId;
+  assert.equal(ads.normalize(config).units.appOpen, unitId);
+  config.units.appOpen = ads.DEMO.appOpen;
+  assert.throws(() => ads.normalize(config), /unidade AdMob real/);
+  config.mode = "test";
+  config.units.appOpen = unitId;
+  assert.equal(ads.effective(config).units.appOpen, ads.DEMO.appOpen);
+  assert.equal(config.units.appOpen, unitId);
+  delete config.enabled.appOpen;
+  assert.throws(() => ads.normalize(config), /Ativação/);
 });

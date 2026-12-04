@@ -55,3 +55,7 @@ Referências: [GMA Next-Gen](https://developers.google.com/admob/android/next-ge
 - [Painel — PR 5](https://github.com/sistemacodigolucrativo/Universal-Build/pull/5); [módulo Kotlin — PR 12](https://github.com/sistemacodigolucrativo/Kotlin-Master-Boilerplate/pull/12); [QR Studio — PR 7](https://github.com/sistemacodigolucrativo/QR-Studio/pull/7).
 - [Novo console e sequência de uso](CONSOLE-UX-ADMOB-PROGRESSO.md). A seleção de branch no painel permite testar a PR do aplicativo sem gravar o JSON em sua `main`.
 - Alterar IDs não atualiza aplicativos instalados; recompilar na branch que recebeu o JSON. Não publicar com dados de teste como se fossem anúncios monetizados.
+
+## App Open (extensão opcional do contrato v1)
+
+As branches que implementam App Open declaram `units.appOpen` (string) e `enabled.appOpen` (boolean). O painel habilita os controles apenas quando a branch declara ambas as chaves no JSON; não injeta o formato em projetos legados. A ausência das chaves preserva o contrato antigo. Em modo live é exigido ID real; em test usa-se o ID oficial `ca-app-pub-3940256099942544/9257395921`. O painel não exibe anúncios nem concede Coins. A implementação Android decide os momentos permitidos, o intervalo, consentimento e ausência de conflito com outros formatos. O App Open não é permitido no programa Families. Referências: https://developers.google.com/admob/android/next-gen/app-open/single-load e https://support.google.com/admob/answer/9341964 .
