@@ -1,5 +1,7 @@
 # Universal Build — Manual de continuidade para IAs e desenvolvedores
 
+**Consolidação controlada (04/12/2026):** branch candidata `integration/admob-final`, PR [#18](https://github.com/sistemacodigolucrativo/Universal-Build/pull/18), seis formatos preservados. Proposta de deploy Pages somente manual (`workflow_dispatch`), restrito à main; main atual ainda não recebeu a mudança. Não disparar publicação sem autorização. Base/QR em PRs #19/#20, AUD-001 a AUD-007 implementados e regressão pendente. Ver registro de progresso vigente; demais snapshots são históricos. [Progresso](../PROGRESSO-IMPLEMENTACOES.md).
+
 **Snapshot vigente em 04/12/2026:** [Progresso e últimas implementações](../PROGRESSO-IMPLEMENTACOES.md). Seis formatos demonstrados no QR Studio; Rewarded +1, Intersticial Premiado +5 Coins e persistência confirmada. Base off, QR live, 46/46 core idênticos, CI 8/8 nos HEADs auditados. Banner consolidado; cinco etapas Android e três extensões do painel em PRs empilhadas, sem merge/deploy. Branch funcional `implementation/admob-rewarded-interstitial`. A etapa seguinte é auditoria de regressões/conformidade e consolidação autorizada. Os registros anteriores são históricos.
 
 **Último APK PROD:** [47320241445](https://github.com/sistemacodigolucrativo/QR-Studio/actions/runs/47320241445), artifact 15833306373. Antes de retomar, verificar estado GitHub e pendências; homologação física sempre prodRelease assinado com dispositivo de teste AdMob, debug apenas CI/diagnóstico. Nenhum merge ou publicação nesta atualização.

@@ -1,5 +1,7 @@
 # Universal Build — console: anúncios, toasts, progresso e downloads
 
+**Consolidação controlada (04/12/2026):** branch candidata `integration/admob-final`, PR [#18](https://github.com/sistemacodigolucrativo/Universal-Build/pull/18), seis formatos preservados. Proposta de deploy Pages somente manual (`workflow_dispatch`), restrito à main; main atual ainda não recebeu a mudança. Não disparar publicação sem autorização. Base/QR em PRs #19/#20, AUD-001 a AUD-007 implementados e regressão pendente. Ver registro de progresso vigente; demais snapshots são históricos. [Progresso](PROGRESSO-IMPLEMENTACOES.md).
+
 ## Estado vigente — 04/12/2026
 
 [Progresso e últimas implementações](PROGRESSO-IMPLEMENTACOES.md). Console main com três formatos; branch atual `implementation/admob-rewarded-interstitial` acrescenta App Open, Native e Rewarded Interstitial (PRs #15–#17), CI 2/2 aprovado nos HEADs auditados, sem merge/deploy.

@@ -1,5 +1,7 @@
 # Painel web estático — Universal Build
 
+**Consolidação controlada (04/12/2026):** branch candidata `integration/admob-final`, PR [#18](https://github.com/sistemacodigolucrativo/Universal-Build/pull/18), seis formatos preservados. Proposta de deploy Pages somente manual (`workflow_dispatch`), restrito à main; main atual ainda não recebeu a mudança. Não disparar publicação sem autorização. Base/QR em PRs #19/#20, AUD-001 a AUD-007 implementados e regressão pendente. Ver registro de progresso vigente; demais snapshots são históricos. [Progresso](../docs/PROGRESSO-IMPLEMENTACOES.md).
+
 **Estado atual:** seis formatos no código da branch `implementation/admob-rewarded-interstitial` (CI aprovado nos HEADs auditados), seis demonstrados no QR Studio. +1/+5 Coins são regras do Android; o console não concede recompensas nem altera o prêmio remoto. Ver [progresso e evidências](../docs/PROGRESSO-IMPLEMENTACOES.md). Homologação física: `release-apk`/`prod` assinado; [último build 47320241445](https://github.com/sistemacodigolucrativo/QR-Studio/actions/runs/47320241445).
 
 Painel sem backend/banco de dados, para uso individual. Inclui:

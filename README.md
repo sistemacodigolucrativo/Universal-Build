@@ -1,5 +1,7 @@
 # Universal Build 🚀
 
+**Consolidação controlada (04/12/2026):** branch candidata `integration/admob-final`, PR [#18](https://github.com/sistemacodigolucrativo/Universal-Build/pull/18), seis formatos preservados. Proposta de deploy Pages somente manual (`workflow_dispatch`), restrito à main; main atual ainda não recebeu a mudança. Não disparar publicação sem autorização. Base/QR em PRs #19/#20, AUD-001 a AUD-007 implementados e regressão pendente. Ver registro de progresso vigente; demais snapshots são históricos. [Progresso](docs/PROGRESSO-IMPLEMENTACOES.md).
+
 **Estado vigente (04/12/2026):** [mapeamento, progresso e últimas implementações](docs/PROGRESSO-IMPLEMENTACOES.md). Seis formatos demonstrados no QR Studio, Rewarded +1 e Intersticial Premiado +5 Coins e persistência confirmados; 46/46 core idênticos e CI 8/8 nos HEADs auditados. Branch `implementation/admob-rewarded-interstitial` com seis formatos no painel; extensões #15–#17 ainda não mescladas/deployadas. Homologação física APK prodRelease assinado; debug apenas CI/diagnóstico.
 
 > **Para agentes de IA e novos mantenedores:** antes de qualquer implementação, leia [AGENTS.md](AGENTS.md) e o [Manual de Continuidade Universal Build + Kotlin Master](docs/AI-HANDOFF/README.md). O manual descreve arquitetura, uso do template Kotlin, desenvolvimento, builds, assinatura, produção, AdMob, status das PRs e procedimentos de retomada. Seu estado é um retrato datado; verifique GitHub/CI atualizados antes de agir.
