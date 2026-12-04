@@ -399,16 +399,20 @@
     $("admob-app-id").value = config.appId;
     $("admob-cooldown").value = String(config.interstitialCooldownSeconds);
     for (const format of window.UniversalAdMobConfig.formats) {
-      $("admob-" + format + "-enabled").checked = config.enabled[format];
-      $("admob-" + format + "-id").value = config.units[format];
+      const supported = Object.hasOwn(config.enabled, format);
+      $("admob-" + format + "-enabled").disabled = !supported;
+      $("admob-" + format + "-id").disabled = !supported;
+      $("admob-" + format + "-enabled").checked = config.enabled[format] === true;
+      $("admob-" + format + "-id").value = config.units[format] || "";
     }
   }
   function readAdmobForm() {
-    const config = window.UniversalAdMobConfig.defaults();
+    const config = window.UniversalAdMobConfig.defaults(
+      !$("admob-appOpen-enabled").disabled, !$("admob-native-enabled").disabled, !$("admob-rewardedInterstitial-enabled").disabled);
     config.mode = $("admob-mode").value;
     config.appId = $("admob-app-id").value.trim();
     config.interstitialCooldownSeconds = Number($("admob-cooldown").value);
-    for (const format of window.UniversalAdMobConfig.formats) {
+    for (const format of Object.keys(config.enabled)) {
       config.enabled[format] = $("admob-" + format + "-enabled").checked;
       config.units[format] = $("admob-" + format + "-id").value.trim();
     }

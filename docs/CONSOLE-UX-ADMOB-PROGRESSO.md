@@ -1,5 +1,18 @@
 # Universal Build — console: anúncios, toasts, progresso e downloads
 
+**Consolidação controlada (04/12/2026):** branch candidata `integration/admob-final`, PR [#18](https://github.com/sistemacodigolucrativo/Universal-Build/pull/18), seis formatos preservados. Proposta de deploy Pages somente manual (`workflow_dispatch`), restrito à main; main atual ainda não recebeu a mudança. Não disparar publicação sem autorização. Base/QR em PRs #19/#20, AUD-001 a AUD-007 implementados e regressão pendente. Ver registro de progresso vigente; demais snapshots são históricos. [Progresso](PROGRESSO-IMPLEMENTACOES.md).
+
+## Estado vigente — 04/12/2026
+
+[Progresso e últimas implementações](PROGRESSO-IMPLEMENTACOES.md). Console main com três formatos; branch atual `implementation/admob-rewarded-interstitial` acrescenta App Open, Native e Rewarded Interstitial (PRs #15–#17), CI 2/2 aprovado nos HEADs auditados, sem merge/deploy.
+
+- Card 2: seis formatos disponíveis quando a branch do app declara suporte; extensões opcionais independentes v1, não modificar schema legado. Base off, QR live. Coins +1/+5 no Android; console não concede nem edita prêmio remoto.
+- Card 3: homologação física sempre APK RELEASE assinado, release-apk/prod; Debug interno e AAB unsigned não publicável. Secrets próprios do app.
+- Card 4: conferir SHA, execução e artefato; último [47320241445](https://github.com/sistemacodigolucrativo/QR-Studio/actions/runs/47320241445), artifact 15833306373, sucesso, expira 18/12/2026.
+- Android: seis formatos demonstrados no QR Studio, +5 Coins e persistência confirmados; 46/46 core idênticos. Banner consolidado, demais PRs empilhadas. Auditar regressões, conformidade e solicitar autorização antes de consolidar e publicar.
+
+O conteúdo abaixo é histórico de etapas anteriores. Seus fluxos de debug são diagnóstico interno; prevalece o padrão PROD acima.
+
 ## Escopo desta implementação
 
 Esta atualização se apoia na branch `feat/admob-settings-console` (PR 5): os arquivos AdMob já existiam **na PR**, mas não no painel publicado em `main`. Esta etapa reorganiza a interface, conecta o seletor de branch aos dados do AdMob e ao `workflow_dispatch`, adiciona progresso consultado no GitHub Actions, toasts globais e downloads de artefatos no próprio painel.

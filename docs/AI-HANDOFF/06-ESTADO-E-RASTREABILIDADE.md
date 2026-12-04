@@ -1,5 +1,15 @@
 # 06 — Estado rastreável, decisões, pendências e último handoff
 
+## Última atualização rastreável — 04/12/2026
+
+**Snapshot vigente em 04/12/2026:** [Progresso e últimas implementações](../PROGRESSO-IMPLEMENTACOES.md). Seis formatos demonstrados no QR Studio; Rewarded +1, Intersticial Premiado +5 Coins e persistência confirmada. Base off, QR live, 46/46 core idênticos, CI 8/8 nos HEADs auditados. Banner consolidado; cinco etapas Android e três extensões do painel em PRs empilhadas, sem merge/deploy. Branch funcional `implementation/admob-rewarded-interstitial`. A etapa seguinte é auditoria de regressões/conformidade e consolidação autorizada. Os registros anteriores são históricos.
+
+- HEADs auditados antes da atualização documental: Kotlin fc53666a449a8fb673c23293cdc99f820008f206; QR 19a2d02fcd23b5d5dfa0ca1b8f1b61dd3642811e; Universal bec5ec151f42edef5a552ca7f93b798dc5a74f4e. 46/46 blobs de core idênticos.
+- Banner: merges Kotlin #13 e QR #14. PRs draft empilhadas: Kotlin #14–#18, QR #15–#19, Universal #15–#17 (13 no total). QR #8/#13 antigas também abertas; revisar sobreposição.
+- CI 8/8 aprovado nos HEADs auditados. [Último APK PROD](https://github.com/sistemacodigolucrativo/QR-Studio/actions/runs/47320241445) success, artifact 15833306373. Seis formatos demonstrados; introdução +5 capturada, crédito exato e persistência confirmados pelo responsável.
+- Próxima frente: auditoria de regressões/consentimento/frequência e conformidade; consolidar somente com autorização, integrar em ordem de dependências, validar main, APK e AAB pelo Universal Build. Nenhum deploy Pages/Play autorizado.
+- Pendências: recusa sem crédito e fechamento antes do evento, configuração remota 5/Coin, divergência histórica de saldo 3→0, barra de status, testes complementares, políticas, AAB assinado e publicação. Os registros anteriores abaixo são históricos.
+
 **Snapshot inicial:** 21/11/2026, baseado no GitHub, em `main` e nos metadados das PRs acessíveis nessa data. **Atenção:** esta página não consulta automaticamente o GitHub nem indica que um trabalho foi mesclado depois da data. Abra os links para verificar o estado atual.
 
 ## Inventário de frentes

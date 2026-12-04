@@ -1,5 +1,9 @@
 # Painel web estático — Universal Build
 
+**Consolidação controlada (04/12/2026):** branch candidata `integration/admob-final`, PR [#18](https://github.com/sistemacodigolucrativo/Universal-Build/pull/18), seis formatos preservados. Proposta de deploy Pages somente manual (`workflow_dispatch`), restrito à main; main atual ainda não recebeu a mudança. Não disparar publicação sem autorização. Base/QR em PRs #19/#20, AUD-001 a AUD-007 implementados e regressão pendente. Ver registro de progresso vigente; demais snapshots são históricos. [Progresso](../docs/PROGRESSO-IMPLEMENTACOES.md).
+
+**Estado atual:** seis formatos no código da branch `implementation/admob-rewarded-interstitial` (CI aprovado nos HEADs auditados), seis demonstrados no QR Studio. +1/+5 Coins são regras do Android; o console não concede recompensas nem altera o prêmio remoto. Ver [progresso e evidências](../docs/PROGRESSO-IMPLEMENTACOES.md). Homologação física: `release-apk`/`prod` assinado; [último build 47320241445](https://github.com/sistemacodigolucrativo/QR-Studio/actions/runs/47320241445).
+
 Painel sem backend/banco de dados, para uso individual. Inclui:
 - autenticação por usuário e Personal Access Token;
 - sessão até a próxima meia-noite local (armazenada em `localStorage`);
@@ -27,7 +31,7 @@ O deploy publica **somente** a pasta `dashboard/`. O repositório e seus scripts
 
 ## Configurar AdMob por aplicativo
 
-Selecione o aplicativo Android e abra **3 · Configurações · Monetização AdMob**. Você poderá configurar e versionar o App ID, as unidades de banner, intersticial e vídeo recompensado, o modo de teste/produção e o intervalo entre intersticiais. O console salva `config/universal-build-admob.json` no GitHub do aplicativo após sua confirmação. A configuração **não ativa anúncios no APK** sem integração Android específica e recompilação. Consulte [o contrato completo](../docs/ADMOB-CONFIGURACAO.md).
+Selecione o aplicativo Android e abra **2 · Monetização · Google AdMob**. Você poderá configurar e versionar o App ID, as unidades de banner, intersticial e vídeo recompensado, e App Open, Native Advanced e Intersticial Premiado nas branches que declaram as chaves opcionais (PRs #15–#17, ainda não implantadas em main), o modo de teste/produção e o intervalo entre intersticiais. O console salva `config/universal-build-admob.json` no GitHub do aplicativo após sua confirmação. A configuração **não ativa anúncios no APK** sem integração Android específica e recompilação. Consulte [o contrato completo](../docs/ADMOB-CONFIGURACAO.md).
 
 ## Ordem do console, branches e downloads
 
@@ -106,3 +110,7 @@ Hospedar os arquivos de `dashboard/` em qualquer servidor estático (por exemplo
 7. Se o projeto tiver alterações específicas nos flavors, escolha `dev`, `staging` ou `prod` explicitamente; em aplicativos sem flavors, mantenha `Automático`.
 
 **Limite de evidência:** testes automatizados do script e execução do workflow reutilizável provam o pipeline; um clique autenticado no painel hospedado depende da sessão PAT do proprietário e deve ser validado no navegador Android. Sem assinatura real não é possível afirmar que AAB release assinado foi testado com a chave de upload do proprietário.
+
+## Homologação física — padrão vigente
+
+Para o QR Studio e os derivados Kotlin, use **APK release assinado** (`release-apk`, flavor `prod`, raiz `.`, módulo `app`, Java 17). O gate devDebug/AAB unsigned é para diagnóstico/CI, não para entregar como APK PROD. Use dispositivo de teste AdMob. A branch funcional atual e o histórico de cinco artifacts PROD estão em [progresso e implementações](../docs/PROGRESSO-IMPLEMENTACOES.md).

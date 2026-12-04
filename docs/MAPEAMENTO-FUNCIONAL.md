@@ -1,5 +1,18 @@
 # Mapeamento funcional e auditoria — Universal Build (20/11/2026)
 
+## Atualização de inventário — 04/12/2026
+
+| Área | Estado atual comprovado |
+|---|---|
+| Configuração AdMob por branch | Três formatos em main; seis na branch funcional, App Open/Native/Rewarded Interstitial nas PRs #15–#17, sem merge/deploy |
+| Contrato Android | Base e QR em seis formatos, 46/46 arquivos core idênticos; QR com demonstração funcional |
+| Carteira de Coins | Local e persistente no Android, +1 Rewarded e +5 Intersticial Premiado, crédito confirmado; console não concede/redeem |
+| Builds PROD | Motor release-apk/prod comprovado por runs QR aprovados, último 47320241445; não confundir gate Debug/AAB unsigned |
+| Progresso e histórico | Artefatos por execução, download ZIP autenticado; preservada a necessidade de validação manual autenticada |
+| Próximas etapas | Auditoria de regressão dos seis formatos, conformidade, consolidação autorizada e deploy separado |
+
+[Inventário, evidências, commits e roadmap completo](PROGRESSO-IMPLEMENTACOES.md). Tabelas de 20/11 abaixo são históricas; quando houver divergência, prevalece o snapshot atual.
+
 ## Objetivo e regras aprovadas
 
 Painel pessoal de compilação Android, acessível por celular, hospedado em GitHub Pages e integrado diretamente ao GitHub REST API. Sem servidor próprio nem banco de dados. O GitHub Actions executa os builds em projetos Android Gradle, Flutter e React Native. Artefatos de teste em **APK** e artefatos de publicação Play Store em **AAB**, com assinatura digital obrigatória antes do upload.

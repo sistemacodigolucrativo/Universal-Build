@@ -1,5 +1,9 @@
 # 07 — Runbook, checklists de qualidade e recuperação
 
+**Estado vigente:** seis formatos demonstrados, Rewarded +1 e Intersticial Premiado +5/persistência confirmados. [Mapa de evidências](../PROGRESSO-IMPLEMENTACOES.md). A lista a seguir é de auditoria complementar e não deve apagar homologações já realizadas.
+
+**Retomada 04/12/2026:** [Progresso e últimas implementações](../PROGRESSO-IMPLEMENTACOES.md). Registrar cada etapa com SHA, PR, CI, artifact PROD, aprovação observada e pendências. Homologar fisicamente em PROD assinado, com dispositivo de teste; nunca oferecer devDebug como versão solicitada.
+
 ## Checklist A — Ao receber uma solicitação
 
 - [ ] Definir se envolve **Universal Build (orquestração)**, **Kotlin Master (módulo comum)** ou **app derivado (produto)**.
@@ -48,7 +52,7 @@
 - [ ] Banner sem sobreposição, privacidade/UMP revisadas.
 - [ ] Intersticial em transição natural com cooldown; recompensado com opt-in e benefício transparente.
 - [ ] Sem crédito de moedas sem verificação server-side/idempotência.
-- [ ] Nova compilação após configurar IDs; teste no Android com APK/SHA correspondente.
+- [ ] Nova compilação após configurar IDs; teste no Android com APK prodRelease assinado/SHA correspondente, dispositivo de teste AdMob.
 - [ ] Publicação de produção com revisão de requisitos AdMob/Play e aprovação.
 
 ## Troubleshooting — decisões baseadas em evidência
@@ -101,3 +105,23 @@ Documentação evolui **junto com a PR**. Para cada funcionalidade:
 - [ ] Conferir que o card de assinatura está após downloads e só aceita AAB unsigned selecionado, com secrets isolados.
 
 Veja [guia detalhado de execução](../CONSOLE-UX-ADMOB-PROGRESSO.md).
+
+## Gate de homologação de monetização — 04/12/2026
+
+- [ ] Comparar SHA de todos os arquivos core entre Base Kotlin e QR Studio; manter módulos específicos intocados.
+- [ ] Confirmar branch funcional, mode live e IDs por formato; Base off e sem IDs comerciais.
+- [ ] Verificar gates e build release-apk/prod assinado, artifact correto, instalação preservando dados e dispositivo cadastrado como teste.
+- [ ] Banner: contraste, layout, separação, tema, restauração após App Open.
+- [ ] Interstitial: três transições, 120s, ausência de anúncio sem inventário e retorno.
+- [ ] Rewarded comum: opt-in, exatamente 1 Coin por callback, saldo acumulado/persistente, fechamento antes de earn sem crédito, erro sem crédito, sem duplicação.
+- [ ] App Open: não abrir a frio; retorno quente após 60s com cache; 300s/30s, background, rotação, share, lock, não interferir em outros formatos.
+- [ ] Native: revisar atribuição/AdChoices, Native Validator, mídia, CTA, tema, scroll e descarte; exibição já demonstrada. Intersticial Premiado: introdução +5, recusa sem crédito nem substituição, fechamento antes do evento, alternância com comum e frequência compartilhada; +5 e persistência já confirmados.
+- [ ] Backlog Revisar depois e publicação: UMP, tráfego inválido, privacidade, Data safety, Families, app-ads.txt, SSV/antifraude quando aplicável, AAB/Play.
+- [ ] Após autorização, consolidar PRs empilhadas em ordem e revalidar gates e branch principal; deploy Pages separado. Atualizar documentação de progresso, changelog e handoff em cada etapa.
+
+### Antes da consolidação definitiva
+
+- [ ] Verificar configuração AdMob remota de Rewarded 1/Coin e Intersticial Premiado 5/Coin; aparelho registrado como teste; não repetir anúncios reais.
+- [ ] Validar carteira única, +1/+5, deduplicação, falha de gravação, recusa, fechamento antecipado, atualização compatível e investigar saldo histórico 3→0.
+- [ ] Auditar 13 PRs em ordem de dependência, revisar conflitos e PRs QR antigas #8/#13; nenhuma main/deploy/Play sem autorização explícita.
+- [ ] Após merge autorizado, conferir core idêntico, CI, APK PROD assinado e AAB assinado pelo Universal Build; testar console autenticado, downloads, regressões e políticas. Registrar SHAs, runs, artifacts e evidências atualizadas.

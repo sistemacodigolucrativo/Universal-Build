@@ -58,7 +58,7 @@ test("dashboard wires controls, GitHub persistence and safe default", () => {
   assert.match(html, /id="admob-settings"/);
   assert.match(html, /src="\.\/admob-config\.js"/);
   for (const id of ["admob-form", "admob-mode", "admob-app-id", "admob-banner-id",
-      "admob-interstitial-id", "admob-rewarded-id", "admob-cooldown", "admob-save"]) {
+      "admob-interstitial-id", "admob-rewarded-id", "admob-appOpen-id", "admob-appOpen-enabled", "admob-native-id", "admob-native-enabled", "admob-rewardedInterstitial-id", "admob-rewardedInterstitial-enabled", "admob-cooldown", "admob-save"]) {
     assert.ok(html.includes('id="' + id + '"'));
   }
   assert.match(js, /UniversalAdMobConfig\.PATH/);
@@ -66,4 +66,76 @@ test("dashboard wires controls, GitHub persistence and safe default", () => {
   assert.match(js, /function saveAdmobConfig/);
   assert.match(js, /currentAdConfig\.sha/);
   assert.match(js, /branch: repo\.default_branch/);
+});
+
+test("legacy contract remains unchanged when App Open is not declared", () => {
+  const config = ads.normalize(ads.defaults());
+  assert.equal(Object.hasOwn(config.enabled, "appOpen"), false);
+  assert.equal(Object.hasOwn(config.units, "appOpen"), false);
+});
+
+test("App Open is optional and real unit required only in live", () => {
+  const config = ads.defaults(true);
+  config.mode = "live";
+  config.appId = appId;
+  config.enabled.appOpen = true;
+  assert.throws(() => ads.normalize(config), /unidade AdMob real/);
+  config.units.appOpen = unitId;
+  assert.equal(ads.normalize(config).units.appOpen, unitId);
+  config.units.appOpen = ads.DEMO.appOpen;
+  assert.throws(() => ads.normalize(config), /unidade AdMob real/);
+  config.mode = "test";
+  config.units.appOpen = unitId;
+  assert.equal(ads.effective(config).units.appOpen, ads.DEMO.appOpen);
+  assert.equal(config.units.appOpen, unitId);
+  delete config.enabled.appOpen;
+  assert.throws(() => ads.normalize(config), /Ativação/);
+});
+
+test("Native is independent of App Open and preserves older configs", () => {
+  for (const includeAppOpen of [false, true]) {
+    const legacy = ads.normalize(ads.defaults(includeAppOpen));
+    assert.equal(Object.hasOwn(legacy.enabled, "native"), false);
+    assert.equal(Object.hasOwn(legacy.units, "native"), false);
+    const config = ads.defaults(includeAppOpen, true);
+    config.mode = "live";
+    config.appId = appId;
+    config.enabled.native = true;
+    assert.throws(() => ads.normalize(config), /unidade AdMob real/);
+    config.units.native = unitId;
+    assert.equal(ads.normalize(config).units.native, unitId);
+    assert.equal(Object.hasOwn(ads.normalize(config).units, "appOpen"), includeAppOpen);
+    config.units.native = ads.DEMO.native;
+    assert.throws(() => ads.normalize(config), /unidade AdMob real/);
+    config.mode = "test";
+    config.units.native = unitId;
+    assert.equal(ads.effective(config).units.native, ads.DEMO.native);
+    assert.equal(config.units.native, unitId);
+    delete config.units.native;
+    assert.throws(() => ads.normalize(config), /ID da unidade/);
+  }
+});
+
+test("rewarded interstitial is optional and independently validated", () => {
+  for (const includeAppOpen of [false, true]) {
+    for (const includeNative of [false, true]) {
+      const old = ads.normalize(ads.defaults(includeAppOpen, includeNative));
+      assert.equal(Object.hasOwn(old.enabled, "rewardedInterstitial"), false);
+      const config = ads.defaults(includeAppOpen, includeNative, true);
+      config.mode = "live";
+      config.appId = appId;
+      config.enabled.rewardedInterstitial = true;
+      assert.throws(() => ads.normalize(config), /unidade AdMob real/);
+      config.units.rewardedInterstitial = unitId;
+      assert.equal(ads.normalize(config).units.rewardedInterstitial, unitId);
+      config.units.rewardedInterstitial = ads.DEMO.rewardedInterstitial;
+      assert.throws(() => ads.normalize(config), /unidade AdMob real/);
+      config.mode = "test";
+      config.units.rewardedInterstitial = unitId;
+      assert.equal(ads.effective(config).units.rewardedInterstitial, ads.DEMO.rewardedInterstitial);
+      assert.equal(config.units.rewardedInterstitial, unitId);
+      delete config.enabled.rewardedInterstitial;
+      assert.throws(() => ads.normalize(config), /Ativação/);
+    }
+  }
 });

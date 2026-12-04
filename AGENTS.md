@@ -1,10 +1,13 @@
 # Instruções de entrada para agentes de IA — Universal Build
 
+**Retomada vigente — 04/12/2026:** ler primeiro [PROGRESSO-IMPLEMENTACOES.md](docs/PROGRESSO-IMPLEMENTACOES.md). Seis formatos demonstrados; carteira +1/+5 confirmada. Auditar os testes complementares e 13 PRs empilhadas antes de pedir autorização explícita de merge; não iniciar novo formato ou alterar economia, IDs, produto ou layout sem escopo. Base off, QR live; nunca copiar IDs comerciais para derivados. Padrão físico PROD assinado com dispositivo de teste AdMob, AAB assinado para distribuição. Nenhuma publicação autorizada por este registro.
+
 > **Leia este arquivo antes de planejar ou modificar o repositório.**
 > É um protocolo operacional, não uma autorização para efetuar commits, merges, deploys, publicar apps ou usar credenciais.
 
 ## Sequência de leitura obrigatória
 
+0. [Snapshot de progresso, últimas implementações e pendências](docs/PROGRESSO-IMPLEMENTACOES.md).
 1. [Índice de transferência de conhecimento](docs/AI-HANDOFF/README.md).
 2. [Papéis, arquitetura e fronteiras dos repositórios](docs/AI-HANDOFF/01-ECOSSISTEMA.md).
 3. [Como criar um aplicativo usando o Kotlin Master](docs/AI-HANDOFF/02-KOTLIN-TEMPLATE.md).
@@ -30,7 +33,7 @@
 - Nunca modificar `main`, executar merge, implantar, assinar release real, publicar no Play Console ou ativar anúncios reais sem autorização específica. Padrão: branch dedicada + PR + verificações.
 - Não incluir PAT, senha, JKS, Base64 de chave, dados pessoais ou secrets em Git, documentação, issues ou resposta. IDs públicos AdMob não são credenciais, mas não devem ser copiados desnecessariamente.
 - Não substituir recursos nativos por uma WebView sem requisito e decisão explícitos.
-- APK `devDebug` é para teste; AAB unsigned não é publicável; release exige assinatura adequada e verificação no Play Console.
+- Homologação física solicitada pelo proprietário: sempre APK `prodRelease` assinado (`release-apk` + `prod`), com aparelho de teste AdMob; `devDebug` é exclusivo de CI/diagnóstico interno. AAB unsigned não é publicável; distribuição exige AAB assinado e verificação no Play Console.
 - O painel GitHub Pages tem sessão com PAT em `localStorage` até meia-noite: trate isso como risco de segurança conhecido, não como autenticação de padrão corporativo.
 
 ## Saída mínima esperada de uma IA ao assumir

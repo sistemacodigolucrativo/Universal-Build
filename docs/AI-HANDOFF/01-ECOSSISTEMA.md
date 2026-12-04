@@ -1,12 +1,14 @@
 # 01 — Ecossistema, arquitetura e responsabilidades
 
+**Snapshot vigente em 04/12/2026:** [Progresso e últimas implementações](../PROGRESSO-IMPLEMENTACOES.md). Seis formatos demonstrados no QR Studio; Rewarded +1, Intersticial Premiado +5 Coins e persistência confirmada. Base off, QR live, 46/46 core idênticos, CI 8/8 nos HEADs auditados. Banner consolidado; cinco etapas Android e três extensões do painel em PRs empilhadas, sem merge/deploy. Branch funcional `implementation/admob-rewarded-interstitial`. A etapa seguinte é auditoria de regressões/conformidade e consolidação autorizada. Os registros anteriores são históricos.
+
 ## Repositórios e fronteiras
 
 | Projeto | Repositório | Responsabilidade | Condição observada em 21/11/2026 |
 |---|---|---|---|
 | **Universal Build** | [sistemacodigolucrativo/Universal-Build](https://github.com/sistemacodigolucrativo/Universal-Build) | Painel de operação no celular, GitHub Actions reutilizável, scripts de detecção/compilação/assinatura e documentação | Público; branch padrão `main` |
 | **Kotlin Master Boilerplate** | [sistemacodigolucrativo/Kotlin-Master-Boilerplate](https://github.com/sistemacodigolucrativo/Kotlin-Master-Boilerplate) | Template mestre de **código Android nativo** Kotlin/Jetpack Compose | Privado; GitHub `is_template=true`; `main` com estrutura-base |
-| **QR Studio** | [sistemacodigolucrativo/QR-Studio](https://github.com/sistemacodigolucrativo/QR-Studio) | Aplicativo derivado para geração de QR; prova de uso do template | Público; MVP e AdMob em branches/PRs, não assumir que `main` os contém |
+| **QR Studio** | [sistemacodigolucrativo/QR-Studio](https://github.com/sistemacodigolucrativo/QR-Studio) | Aplicativo derivado para geração de QR; prova de uso do template | Público; situação na data original; MVP/AdMob inicial depois mesclados, banner consolidado em 04/12; formatos adicionais em PRs |
 
 A expressão **boilerplate** não indica que devemos recriar a base para cada app. Use o recurso nativo `Use this template` do Kotlin Master e mantenha o mestre independente. Alterações posteriores no template **não sincronizam automaticamente** com repositórios derivados.
 
@@ -76,3 +78,11 @@ tools/configure_app.py          edição validada do app-config.properties
 - Mudanças no contrato `config/universal-build-admob.json` exigem revisão em **ambos**: console (validação e persistência) e módulo nativo/Gradle (leitura e política de variantes).
 - Mudanças genéricas na base são propostas no Kotlin Master e incorporadas **explicitamente** aos apps já derivados, com testes de regressão próprios.
 - O `main` do Universal Build referencia o motor por `@main`: mudanças no motor podem atingir builds futuros de outros repositórios. Propor fixação por SHA ao exigir reprodutibilidade/controle estrito.
+
+### Fronteira monetização atual
+
+`:core:ads` reúne SDK/UMP, guardas, carteira e UI reutilizável; `app` conecta lifecycle/navegação, `feature/home` contém QR ou exemplo de contador. O console gerencia JSON e build, sem backend de Coins; Native e Rewarded Interstitial aguardam implementação. As alterações do template não se propagam automaticamente aos derivados.
+
+### Estado funcional atual do ecossistema
+
+O módulo comum `:core:ads` tem seis formatos e carteira persistente (+1/+5); o app derivado decide as transições naturais e o slot Native. Universal Build só configura JSON e compila/assina. Não há backend de Coins. App Open/Native/Rewarded Interstitial são extensões opcionais independentes no schema v1. Não confundir suporte em branch com main ou Pages publicado.
