@@ -2,7 +2,7 @@
 
 ## Estado atual — 04/12/2026
 
-**Snapshot vigente em 04/12/2026:** [Progresso e últimas implementações](../PROGRESSO-IMPLEMENTACOES.md). Banner consolidado; Interstitial, Rewarded + Coins e App Open demonstrados no QR Studio, ainda em PRs empilhadas. Base Kotlin off e 36/36 arquivos core sincronizados com QR Studio. A extensão App Open do painel está na PR Universal Build #15, CI aprovado, sem merge/deploy. Os registros de novembro abaixo são históricos; não substituir o estado atual por um retrato anterior.
+**Snapshot vigente em 04/12/2026:** [Progresso e últimas implementações](../PROGRESSO-IMPLEMENTACOES.md). Seis formatos demonstrados no QR Studio; Rewarded +1, Intersticial Premiado +5 Coins e persistência confirmada. Base off, QR live, 46/46 core idênticos, CI 8/8 nos HEADs auditados. Banner consolidado; cinco etapas Android e três extensões do painel em PRs empilhadas, sem merge/deploy. Branch funcional `implementation/admob-rewarded-interstitial`. A etapa seguinte é auditoria de regressões/conformidade e consolidação autorizada. Os registros anteriores são históricos.
 
 | Formato | Implementação |
 |---|---|
@@ -10,9 +10,10 @@
 | Interstitial | Novo QR Code após resultado; três transições e 120s entre tentativas; cache 55min |
 | Rewarded | Opt-in, 1 Coin por evento SDK, guarda contra duplicação, saldo local persistente; sem cobrança/limite de QR |
 | App Open | 60s em segundo plano, retorno quente, cooldown 300s, separação 30s, cache 55min; abertura a frio sem anúncio |
-| Native / Rewarded Interstitial | Pendentes, nesta ordem |
+| Native Advanced | Slot após conteúdo/histórico, Publicidade, AdChoices, mídia, CTA, consentimento e descarte; sem Coins |
+| Rewarded Interstitial | Introdução com Pular/Assistir, +5 após callback, alternância e frequência compartilhadas com comum |
 
-O QR Studio usa quatro formatos em live na branch funcional; main só banner. Base off, sem IDs comerciais. O painel suporta três formatos na main e App Open opcional na PR #15. Para homologação física sempre prodRelease assinado com dispositivo de teste. O usuário confirmou retorno do Interstitial, persistência dos Coins e App Open; captura mostra saldo 3 Coins. Ainda testar frequência, fechamento prematuro, ciclo de vida, conflito, ausência de inventário e revisar compliance. Nenhuma aprovação Play é inferida.
+O QR Studio usa seis formatos em live na branch funcional; main só banner. Base off, sem IDs comerciais. O painel suporta três formatos na main e três extensões opcionais nas PRs #15–#17. Homologação física prodRelease assinado com dispositivo de teste. Native demonstrado por captura; introdução +5 do Intersticial Premiado registrada e o responsável confirmou crédito exato e persistência. Rewarded comum +1, mesma carteira. Ainda testar recusa e fechamento sem recompensa, frequência, ciclo de vida, consentimento e regressões. Confirmar quantidade 5/item Coin no painel AdMob (não verificada após captura de 1 5Coin). Nenhuma aprovação Play inferida.
 
 **Histórico anterior:**
 
@@ -87,3 +88,7 @@ Validação de formato: App ID `ca-app-pub-<16 dígitos>~<10 dígitos>`; unidade
 ### Implementação atual e próximas etapas
 
 `CoinWallet`/`CoinLedger` mantêm saldo Long em SharedPreferences `universal_coins`, `balance`; `RewardOnce` evita duplicidade por exibição. Não é carteira segura contra dispositivo adulterado, nem sincronizada. `trySpend` reservado para uso futuro; exemplo 10 Coins por +10 QR Codes ainda sem regra/UX. A opção App Open só aparece habilitável no novo console se ambas as chaves do JSON forem declaradas. Revalidar documentação oficial de cada formato e backlog antes de implementação/distribuição; use a matriz de progresso como fonte de evidências, não os retratos históricos.
+
+### Economia e contrato vigentes
+
+Rewarded comum +1; Intersticial Premiado +5. CoinLedger credita atomicamente e publica após persistência; RewardOnce impede repetição por exibição. A divergência de metadados do SDK no Intersticial Premiado é registrada e o valor prometido +5 é preservado após evento válido. Não creditar por clique, recusa ou fechamento sem evento. Nenhum limite QR ou resgate ativo. Os formatos appOpen/native/rewardedInterstitial são opcionais independentes no v1, sem injetar chaves em projetos legados. Universal Build não modifica o prêmio remoto. A aprovação funcional não encerra Revisar depois.

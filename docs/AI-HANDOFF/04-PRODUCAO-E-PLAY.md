@@ -1,6 +1,6 @@
 # 04 — Produção, assinatura, distribuição e segurança
 
-**Estado 04/12/2026:** cinco workflows QR Studio release-apk/prod concluídos com sucesso (ver [Progresso e últimas implementações](../PROGRESSO-IMPLEMENTACOES.md)). O responsável homologou quatro formatos; nenhuma publicação Play comprovada. APK assinado é para homologação física, AAB assinado para distribuição. O banner foi consolidado; as etapas seguintes exigem revisão/merge autorizado. A PR do App Open no console não foi implantada.
+**Snapshot vigente em 04/12/2026:** [Progresso e últimas implementações](../PROGRESSO-IMPLEMENTACOES.md). Seis formatos demonstrados no QR Studio; Rewarded +1, Intersticial Premiado +5 Coins e persistência confirmada. Base off, QR live, 46/46 core idênticos, CI 8/8 nos HEADs auditados. Banner consolidado; cinco etapas Android e três extensões do painel em PRs empilhadas, sem merge/deploy. Branch funcional `implementation/admob-rewarded-interstitial`. A etapa seguinte é auditoria de regressões/conformidade e consolidação autorizada. Os registros anteriores são históricos. APK PROD 47320241445 aprovado. AAB assinado e publicação no Play ainda são etapas distintas, não verificadas nesta rodada.
 
 ## Princípios
 
@@ -79,4 +79,4 @@ Referência canônica: [guia existente de assinatura e Play Store](../ASSINATURA
 
 ### Pendências de lançamento para anúncios e carteira
 
-Concluir backlog Revisar depois (UMP, frequência, tráfego inválido, testes de ciclo de vida, política pública/in-app, Data safety, classificação, público-alvo/Families, app-ads.txt, prontidão da conta/app e LGPD). Não habilitar App Open em apps Families. QR Studio tem política de privacidade atualizada em branch para descrever quatro formatos e saldo local; isso não prova publicação nem revisão jurídica. Antes de vender/desbloquear benefícios sensíveis com Coins, planejar SSV, idempotência de servidor e proteção antifraude. Validar AAB assinado real e Play Console separadamente.
+Concluir backlog Revisar depois (UMP, frequência, tráfego inválido, testes de ciclo de vida, política pública/in-app, Data safety, classificação, público-alvo/Families, app-ads.txt, prontidão da conta/app e LGPD). Não habilitar App Open em apps Families. QR Studio tem política de privacidade atualizada em branch para descrever seis formatos e saldo local (+1/+5); isso não prova publicação nem revisão jurídica. Antes de vender/desbloquear benefícios sensíveis com Coins, planejar SSV, idempotência de servidor e proteção antifraude. Validar AAB assinado real e Play Console separadamente.

@@ -1,6 +1,6 @@
 # 02 — Playbook: criar aplicativos nativos usando Kotlin-Master-Boilerplate
 
-**Snapshot vigente em 04/12/2026:** [Progresso e últimas implementações](../PROGRESSO-IMPLEMENTACOES.md). Banner consolidado; Interstitial, Rewarded + Coins e App Open demonstrados no QR Studio, ainda em PRs empilhadas. Base Kotlin off e 36/36 arquivos core sincronizados com QR Studio. A extensão App Open do painel está na PR Universal Build #15, CI aprovado, sem merge/deploy. Os registros de novembro abaixo são históricos; não substituir o estado atual por um retrato anterior.
+**Snapshot vigente em 04/12/2026:** [Progresso e últimas implementações](../PROGRESSO-IMPLEMENTACOES.md). Seis formatos demonstrados no QR Studio; Rewarded +1, Intersticial Premiado +5 Coins e persistência confirmada. Base off, QR live, 46/46 core idênticos, CI 8/8 nos HEADs auditados. Banner consolidado; cinco etapas Android e três extensões do painel em PRs empilhadas, sem merge/deploy. Branch funcional `implementation/admob-rewarded-interstitial`. A etapa seguinte é auditoria de regressões/conformidade e consolidação autorizada. Os registros anteriores são históricos.
 
 **Objetivo:** outra IA deve partir do template existente e implementar um **novo produto** sem alterar o projeto mestre involuntariamente.
 
@@ -77,3 +77,7 @@ Referência de estrutura: [README Kotlin Master](https://github.com/sistemacodig
 ## Monetização ao derivar um novo app
 
 Copiar somente a base genérica consolidada/autorizada; não herdar IDs do QR Studio. Configuração off por padrão, declarar apenas formatos realmente suportados, criar unidade por app e definir UX própria. A carteira local é reutilizável mas não impor limites/resgates sem requisitos. App Open não habilitar em apps Families. Homologação física `prodRelease` assinada, com aparelho registrado como teste. Revalidar estado das PRs antes de escolher a fonte do template.
+
+### Modelo reutilizável após homologação dos seis formatos
+
+A fonte funcional completa está na branch `implementation/admob-rewarded-interstitial`, mas a main só tem banner consolidado. Antes de derivar novos produtos com seis formatos, auditar e consolidar mediante autorização. Base permanece off, unidades vazias e flags false; configurar IDs próprios do novo app, nunca os do QR Studio. Definir pontos naturais, slot Native, público-alvo, consentimento e economia do produto. A carteira +1/+5 é a regra atual, não autoriza novos resgates nem limites. Não habilitar App Open em apps Families.

@@ -1,5 +1,7 @@
 # 03 — Fluxo de desenvolvimento, operação do console e builds
 
+**Estado da última homologação:** [APK PROD 47320241445](https://github.com/sistemacodigolucrativo/QR-Studio/actions/runs/47320241445) completed/success, artifact 15833306373, SHA 9dc317af2997c079f84b95a4972480a5ac7ac99a, expiração prevista 18/12/2026. Seis formatos demonstrados, +5 e persistência confirmados; CI 8/8 antes desta atualização documental. Não oferecer gate Debug/AAB unsigned para homologação física.
+
 **Padrão de 04/12/2026:** homologação física sempre APK prodRelease assinado; `build_target=release-apk`, `android_flavor=prod`, `project_dir=.`, `android_module=app`, `java_version=17`. Debug apenas CI/diagnóstico. Ver [Progresso e últimas implementações](../PROGRESSO-IMPLEMENTACOES.md).
 
 ## 1. Pré-condições

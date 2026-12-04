@@ -1,6 +1,6 @@
 # 01 — Ecossistema, arquitetura e responsabilidades
 
-**Snapshot vigente em 04/12/2026:** [Progresso e últimas implementações](../PROGRESSO-IMPLEMENTACOES.md). Banner consolidado; Interstitial, Rewarded + Coins e App Open demonstrados no QR Studio, ainda em PRs empilhadas. Base Kotlin off e 36/36 arquivos core sincronizados com QR Studio. A extensão App Open do painel está na PR Universal Build #15, CI aprovado, sem merge/deploy. Os registros de novembro abaixo são históricos; não substituir o estado atual por um retrato anterior.
+**Snapshot vigente em 04/12/2026:** [Progresso e últimas implementações](../PROGRESSO-IMPLEMENTACOES.md). Seis formatos demonstrados no QR Studio; Rewarded +1, Intersticial Premiado +5 Coins e persistência confirmada. Base off, QR live, 46/46 core idênticos, CI 8/8 nos HEADs auditados. Banner consolidado; cinco etapas Android e três extensões do painel em PRs empilhadas, sem merge/deploy. Branch funcional `implementation/admob-rewarded-interstitial`. A etapa seguinte é auditoria de regressões/conformidade e consolidação autorizada. Os registros anteriores são históricos.
 
 ## Repositórios e fronteiras
 
@@ -82,3 +82,7 @@ tools/configure_app.py          edição validada do app-config.properties
 ### Fronteira monetização atual
 
 `:core:ads` reúne SDK/UMP, guardas, carteira e UI reutilizável; `app` conecta lifecycle/navegação, `feature/home` contém QR ou exemplo de contador. O console gerencia JSON e build, sem backend de Coins; Native e Rewarded Interstitial aguardam implementação. As alterações do template não se propagam automaticamente aos derivados.
+
+### Estado funcional atual do ecossistema
+
+O módulo comum `:core:ads` tem seis formatos e carteira persistente (+1/+5); o app derivado decide as transições naturais e o slot Native. Universal Build só configura JSON e compila/assina. Não há backend de Coins. App Open/Native/Rewarded Interstitial são extensões opcionais independentes no schema v1. Não confundir suporte em branch com main ou Pages publicado.

@@ -1,10 +1,8 @@
 # Universal Build — Manual de continuidade para IAs e desenvolvedores
 
-**Atualização 04/12/2026 — sexto formato:** Intersticial Premiado em PR/homologação; Native demonstrado. [Progresso, PRs e PROD](../PROGRESSO-IMPLEMENTACOES.md).
+**Snapshot vigente em 04/12/2026:** [Progresso e últimas implementações](../PROGRESSO-IMPLEMENTACOES.md). Seis formatos demonstrados no QR Studio; Rewarded +1, Intersticial Premiado +5 Coins e persistência confirmada. Base off, QR live, 46/46 core idênticos, CI 8/8 nos HEADs auditados. Banner consolidado; cinco etapas Android e três extensões do painel em PRs empilhadas, sem merge/deploy. Branch funcional `implementation/admob-rewarded-interstitial`. A etapa seguinte é auditoria de regressões/conformidade e consolidação autorizada. Os registros anteriores são históricos.
 
-**Atualização Native avançado (04/12/2026):** ver [progresso](../PROGRESSO-IMPLEMENTACOES.md). Quinta integração em PR e homologação; quatro formatos demonstrados, Rewarded Interstitial pendente. Padrão APK prodRelease assinado.
-
-**Último handoff atualizado: 04/12/2026.** Antes de retomar, leia [Progresso e últimas implementações](../PROGRESSO-IMPLEMENTACOES.md); fonte funcional App Open, 8/8 CI, 36/36 core idênticos, cinco APKs PROD, carteira, quatro formatos demonstrados e dois planejados. Nenhum merge adicional ou publicação foi realizado. O padrão físico é APK prodRelease assinado, dispositivo de teste AdMob.
+**Último APK PROD:** [47320241445](https://github.com/sistemacodigolucrativo/QR-Studio/actions/runs/47320241445), artifact 15833306373. Antes de retomar, verificar estado GitHub e pendências; homologação física sempre prodRelease assinado com dispositivo de teste AdMob, debug apenas CI/diagnóstico. Nenhum merge ou publicação nesta atualização.
 
 **Auditoria inicial: 21/11/2026.** Esta é a porta de entrada permanente do ecossistema Universal Build + Kotlin Master. Seu objetivo é permitir que uma nova IA identifique corretamente os repositórios, compile e teste projetos Android e opere releases sem depender do histórico de uma conversa.
 
@@ -15,7 +13,7 @@
 | Arquivo | O que responde |
 |---|---|
 | [AGENTS.md na raiz](../../AGENTS.md) | Normas de segurança e checklist obrigatório para agentes |
-| [Progresso e últimas implementações](../PROGRESSO-IMPLEMENTACOES.md) | Snapshot atual de três repos, 4/6 formatos, Coins, PRs, CI, artifacts, pendências e retomada |
+| [Progresso e últimas implementações](../PROGRESSO-IMPLEMENTACOES.md) | Snapshot atual de três repos, 6/6 formatos, Coins +1/+5, PRs, CI, artifacts, pendências e retomada |
 | [01 — Ecossistema](01-ECOSSISTEMA.md) | Responsabilidades, relações, diretórios e fonte da verdade |
 | [02 — Kotlin Template](02-KOTLIN-TEMPLATE.md) | Derivar app com `Use this template`, adaptar arquitetura e integrar features |
 | [03 — Desenvolvimento e builds](03-DESENVOLVIMENTO-E-BUILDS.md) | Console, parâmetros, CI, Android Gradle, troubleshooting inicial |
