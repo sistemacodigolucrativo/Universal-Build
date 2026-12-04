@@ -1,5 +1,7 @@
 # Universal Build — Manual de continuidade para IAs e desenvolvedores
 
+**Atualização Native avançado (04/12/2026):** ver [progresso](../PROGRESSO-IMPLEMENTACOES.md). Quinta integração em PR e homologação; quatro formatos demonstrados, Rewarded Interstitial pendente. Padrão APK prodRelease assinado.
+
 **Último handoff atualizado: 04/12/2026.** Antes de retomar, leia [Progresso e últimas implementações](../PROGRESSO-IMPLEMENTACOES.md); fonte funcional App Open, 8/8 CI, 36/36 core idênticos, cinco APKs PROD, carteira, quatro formatos demonstrados e dois planejados. Nenhum merge adicional ou publicação foi realizado. O padrão físico é APK prodRelease assinado, dispositivo de teste AdMob.
 
 **Auditoria inicial: 21/11/2026.** Esta é a porta de entrada permanente do ecossistema Universal Build + Kotlin Master. Seu objetivo é permitir que uma nova IA identifique corretamente os repositórios, compile e teste projetos Android e opere releases sem depender do histórico de uma conversa.
