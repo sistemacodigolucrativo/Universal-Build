@@ -1,5 +1,7 @@
 # Instruções de entrada para agentes de IA — Universal Build
 
+**Retomada vigente — 04/12/2026:** ler primeiro [PROGRESSO-IMPLEMENTACOES.md](docs/PROGRESSO-IMPLEMENTACOES.md). Seis formatos demonstrados; carteira +1/+5 confirmada. Auditar os testes complementares e 13 PRs empilhadas antes de pedir autorização explícita de merge; não iniciar novo formato ou alterar economia, IDs, produto ou layout sem escopo. Base off, QR live; nunca copiar IDs comerciais para derivados. Padrão físico PROD assinado com dispositivo de teste AdMob, AAB assinado para distribuição. Nenhuma publicação autorizada por este registro.
+
 > **Leia este arquivo antes de planejar ou modificar o repositório.**
 > É um protocolo operacional, não uma autorização para efetuar commits, merges, deploys, publicar apps ou usar credenciais.
 

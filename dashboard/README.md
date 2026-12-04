@@ -1,5 +1,7 @@
 # Painel web estático — Universal Build
 
+**Estado atual:** seis formatos no código da branch `implementation/admob-rewarded-interstitial` (CI aprovado nos HEADs auditados), seis demonstrados no QR Studio. +1/+5 Coins são regras do Android; o console não concede recompensas nem altera o prêmio remoto. Ver [progresso e evidências](../docs/PROGRESSO-IMPLEMENTACOES.md). Homologação física: `release-apk`/`prod` assinado; [último build 47320241445](https://github.com/sistemacodigolucrativo/QR-Studio/actions/runs/47320241445).
+
 Painel sem backend/banco de dados, para uso individual. Inclui:
 - autenticação por usuário e Personal Access Token;
 - sessão até a próxima meia-noite local (armazenada em `localStorage`);
@@ -27,7 +29,7 @@ O deploy publica **somente** a pasta `dashboard/`. O repositório e seus scripts
 
 ## Configurar AdMob por aplicativo
 
-Selecione o aplicativo Android e abra **2 · Monetização · Google AdMob**. Você poderá configurar e versionar o App ID, as unidades de banner, intersticial e vídeo recompensado, e App Open nas branches que declaram as chaves opcionais (extensão em PR #15, não implantada em main), o modo de teste/produção e o intervalo entre intersticiais. O console salva `config/universal-build-admob.json` no GitHub do aplicativo após sua confirmação. A configuração **não ativa anúncios no APK** sem integração Android específica e recompilação. Consulte [o contrato completo](../docs/ADMOB-CONFIGURACAO.md).
+Selecione o aplicativo Android e abra **2 · Monetização · Google AdMob**. Você poderá configurar e versionar o App ID, as unidades de banner, intersticial e vídeo recompensado, e App Open, Native Advanced e Intersticial Premiado nas branches que declaram as chaves opcionais (PRs #15–#17, ainda não implantadas em main), o modo de teste/produção e o intervalo entre intersticiais. O console salva `config/universal-build-admob.json` no GitHub do aplicativo após sua confirmação. A configuração **não ativa anúncios no APK** sem integração Android específica e recompilação. Consulte [o contrato completo](../docs/ADMOB-CONFIGURACAO.md).
 
 ## Ordem do console, branches e downloads
 

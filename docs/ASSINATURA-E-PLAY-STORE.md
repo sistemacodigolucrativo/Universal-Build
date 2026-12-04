@@ -1,8 +1,10 @@
 # Publicação na Google Play Store — AAB assinado
 
+**Estado vigente:** APK PROD [47320241445](https://github.com/sistemacodigolucrativo/QR-Studio/actions/runs/47320241445) aprovado, seis formatos demonstrados e +5 Coins persistentes confirmados no QR Studio. Isso não prova assinatura/aceitação do AAB no Play nem conformidade integral; a publicação continua pendente e depende de autorização. [Mapa de progresso](PROGRESSO-IMPLEMENTACOES.md).
+
 ## Regra de formato
 - Para **novos aplicativos**, o Google Play exige **Android App Bundle (`.aab`)** desde agosto de 2021.
-- O **APK debug** serve para instalar e testar diretamente no celular.
+- O **APK debug** serve para CI/diagnóstico interno. Para a homologação física deste ecossistema, entregar **APK prodRelease assinado** com a chave compatível do aplicativo; usar aparelho de teste AdMob.
 - O AAB de release deve ser assinado com uma **chave de upload**. Google Play App Signing gerencia a assinatura de distribuição.
 - Em novembro de 2026, apps de smartphones/tablets novos e atualizados devem ter **targetSdk >= 36 (Android 16)**, salvo exceções de plataforma e regras vigentes. **Um AAB compilado não garante aprovação no Google Play**: políticas, permissões, formulários, dependências, versão incremental e testes também importam.
 

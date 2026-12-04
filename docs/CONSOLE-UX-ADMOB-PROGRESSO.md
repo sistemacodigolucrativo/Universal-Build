@@ -1,15 +1,15 @@
 # Universal Build — console: anúncios, toasts, progresso e downloads
 
-## Atualização de progresso — 04/12/2026
+## Estado vigente — 04/12/2026
 
-**Estado atual:** [progresso completo dos três projetos](PROGRESSO-IMPLEMENTACOES.md). A versão anterior do console (seleção de branch, formatos iniciais, progresso/downloads) está em main; PR [#15](https://github.com/sistemacodigolucrativo/Universal-Build/pull/15) acrescenta App Open opcional em branch, CI 2/2 aprovado, ainda não publicado no Pages.
+[Progresso e últimas implementações](PROGRESSO-IMPLEMENTACOES.md). Console main com três formatos; branch atual `implementation/admob-rewarded-interstitial` acrescenta App Open, Native e Rewarded Interstitial (PRs #15–#17), CI 2/2 aprovado nos HEADs auditados, sem merge/deploy.
 
-- Card 2: mantém banner/interstitial/rewarded e adiciona App Open somente quando a branch do app declara units.appOpen e enabled.appOpen. Não alterar schema legado ao salvar configuração.
-- Card 3: para homologação física, selecionar APK RELEASE assinado (release-apk), flavor prod. DevDebug é interno; AAB unsigned não é APK nem publicável. Os quatro secrets são do aplicativo.
-- Card 4: conferir execução/commit, artifact e tipo release-apk; cinco builds PROD QR aprovados, último [47304499101](https://github.com/sistemacodigolucrativo/QR-Studio/actions/runs/47304499101), artifact 15826355794 (expiração 18/12/2026).
-- Módulo Android: banner consolidado; Interstitial, Rewarded + Coins e App Open em PRs empilhadas, funcionamento observado/aprovado pelo responsável. Native e Rewarded Interstitial pendentes. Não confundir integração Android com deploy do console.
+- Card 2: seis formatos disponíveis quando a branch do app declara suporte; extensões opcionais independentes v1, não modificar schema legado. Base off, QR live. Coins +1/+5 no Android; console não concede nem edita prêmio remoto.
+- Card 3: homologação física sempre APK RELEASE assinado, release-apk/prod; Debug interno e AAB unsigned não publicável. Secrets próprios do app.
+- Card 4: conferir SHA, execução e artefato; último [47320241445](https://github.com/sistemacodigolucrativo/QR-Studio/actions/runs/47320241445), artifact 15833306373, sucesso, expira 18/12/2026.
+- Android: seis formatos demonstrados no QR Studio, +5 Coins e persistência confirmados; 46/46 core idênticos. Banner consolidado, demais PRs empilhadas. Auditar regressões, conformidade e solicitar autorização antes de consolidar e publicar.
 
-O conteúdo a seguir mantém o histórico das implementações de novembro. Seus fluxos de debug são diagnóstico interno; para homologação física vale o padrão PROD acima.
+O conteúdo abaixo é histórico de etapas anteriores. Seus fluxos de debug são diagnóstico interno; prevalece o padrão PROD acima.
 
 ## Escopo desta implementação
 

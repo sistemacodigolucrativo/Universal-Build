@@ -1,6 +1,6 @@
 # Universal Build 🚀
 
-**Estado em 04/12/2026:** [mapeamento dos três repositórios, progresso, últimas implementações, PRs e evidências](docs/PROGRESSO-IMPLEMENTACOES.md). Quatro formatos demonstrados no QR Studio. App Open no console está em PR; a main publicada não recebeu esta extensão. Homologação física: APK prodRelease assinado; debug apenas diagnóstico interno.
+**Estado vigente (04/12/2026):** [mapeamento, progresso e últimas implementações](docs/PROGRESSO-IMPLEMENTACOES.md). Seis formatos demonstrados no QR Studio, Rewarded +1 e Intersticial Premiado +5 Coins e persistência confirmados; 46/46 core idênticos e CI 8/8 nos HEADs auditados. Branch `implementation/admob-rewarded-interstitial` com seis formatos no painel; extensões #15–#17 ainda não mescladas/deployadas. Homologação física APK prodRelease assinado; debug apenas CI/diagnóstico.
 
 > **Para agentes de IA e novos mantenedores:** antes de qualquer implementação, leia [AGENTS.md](AGENTS.md) e o [Manual de Continuidade Universal Build + Kotlin Master](docs/AI-HANDOFF/README.md). O manual descreve arquitetura, uso do template Kotlin, desenvolvimento, builds, assinatura, produção, AdMob, status das PRs e procedimentos de retomada. Seu estado é um retrato datado; verifique GitHub/CI atualizados antes de agir.
 

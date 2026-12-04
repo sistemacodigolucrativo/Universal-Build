@@ -1,5 +1,7 @@
 # Universal Build — arquitetura v1
 
+**Snapshot vigente (04/12/2026):** console estático de configuração JSON v1, build/assinatura e artifacts, sem backend AdMob ou Coins. Seis formatos no código da branch atual, extensões opcionais independentes, sem merge/deploy. SDK, UMP, fullscreen, Native e CoinWallet/CoinLedger ficam no Android; console não decide o crédito +1/+5 nem o ponto de exibição. [Mapa e evidências](PROGRESSO-IMPLEMENTACOES.md).
+
 ## Escopo aprovado
 - Projeto **independente** do repositório CobraFlux.
 - Infraestrutura de workflows reutilizáveis do GitHub Actions.

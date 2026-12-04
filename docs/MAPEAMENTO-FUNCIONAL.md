@@ -4,12 +4,12 @@
 
 | Área | Estado atual comprovado |
 |---|---|
-| Configuração AdMob por branch | Campos banner/interstitial/rewarded em main; App Open opcional em PR #15, sem merge/deploy |
-| Contrato Android | Base e QR em quatro formatos, 36/36 arquivos core idênticos na revisão App Open |
-| Carteira de Coins | Local e persistente no Android, 1 Coin por Rewarded; console não concede/redeem |
-| Builds PROD | Motor release-apk/prod comprovado por cinco runs QR aprovados; não confundir gate Debug/AAB unsigned |
+| Configuração AdMob por branch | Três formatos em main; seis na branch funcional, App Open/Native/Rewarded Interstitial nas PRs #15–#17, sem merge/deploy |
+| Contrato Android | Base e QR em seis formatos, 46/46 arquivos core idênticos; QR com demonstração funcional |
+| Carteira de Coins | Local e persistente no Android, +1 Rewarded e +5 Intersticial Premiado, crédito confirmado; console não concede/redeem |
+| Builds PROD | Motor release-apk/prod comprovado por runs QR aprovados, último 47320241445; não confundir gate Debug/AAB unsigned |
 | Progresso e histórico | Artefatos por execução, download ZIP autenticado; preservada a necessidade de validação manual autenticada |
-| Próximas etapas | Native, Rewarded Interstitial, pendências de conformidade, consolidação autorizada e deploy separado |
+| Próximas etapas | Auditoria de regressão dos seis formatos, conformidade, consolidação autorizada e deploy separado |
 
 [Inventário, evidências, commits e roadmap completo](PROGRESSO-IMPLEMENTACOES.md). Tabelas de 20/11 abaixo são históricas; quando houver divergência, prevalece o snapshot atual.
 
