@@ -42,4 +42,6 @@ Ler código real antes de editar. Branch dedicada + PR + CI para código; main s
 | 11 | [CRONOLOGIA-GIT](11-CRONOLOGIA-GIT.md) | Histórico Git e branches, PRs e referências |
 | 12 | [AUDITORIA-DE-COMPLETUDE](12-AUDITORIA-DE-COMPLETUDE.md) | Revisão cruzada e limites da entrega |
 
+O inventário 10 inclui apêndices 10A–10D com as revisões por documento em ordem crescente. Leia 12 para os limites da revisão cruzada.
+
 Fontes complementares preservadas: [U:docs/PROGRESSO-IMPLEMENTACOES.md](https://github.com/sistemacodigolucrativo/Universal-Build/blob/4282c86ddbb08bfcc5eddb311046785fff5b2496/docs/PROGRESSO-IMPLEMENTACOES.md); [U:docs/AI-HANDOFF/README.md](https://github.com/sistemacodigolucrativo/Universal-Build/blob/4282c86ddbb08bfcc5eddb311046785fff5b2496/docs/AI-HANDOFF/README.md); [U:AGENTS.md](https://github.com/sistemacodigolucrativo/Universal-Build/blob/4282c86ddbb08bfcc5eddb311046785fff5b2496/AGENTS.md). Índice 10 aponta versões originais imutáveis; não apagar/reordenar de forma destrutiva os arquivos históricos. O novo pacote prevalece como guia documental atual, mas código + evidência contemporânea prevalecem sobre texto. Em caso de conflito de intenção, buscar instrução explícita do usuário.

@@ -1,6 +1,6 @@
 # 10 — Inventário documental geral e ordem cronológica de leitura
 
-> Auditoria 05/12/2026. Fonte: árvores completas, não truncadas, das três main antes do handoff. 34 Markdown + 2 LICENSE = 36 documentos de origem. 209 ocorrências de revisões por caminho (um commit pode alterar vários arquivos; não são 209 commits únicos). 223 commits únicos consultados por repositório/sha no histórico das main, listados em 11. A organização abaixo não altera nem apaga documentos originais.
+> Auditoria 05/12/2026. Fonte: árvores completas, não truncadas, das três main antes do handoff. 34 Markdown + 2 LICENSE = 36 documentos de origem. 209 ocorrências de revisões por caminho (um commit pode alterar vários arquivos; não são 209 commits únicos). 223 commits únicos consultados por repositório/sha no histórico das main, listados em 11. A organização abaixo preserva o corpo e as versões originais; acrescentam-se somente apontadores de continuidade em documentos de entrada/progresso.
 
 ## 1. Índice cronológico único
 
